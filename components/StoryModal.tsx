@@ -63,6 +63,10 @@ const SECTIONS = [
   },
 ];
 
+// "Behind this AI Build": opened from the footer. A header band with the home hero's
+// drifting colour glow (eyebrow, title, one line), then the three parts as numbered
+// accordion rows; the open row lifts into a white card. The backdrop and panel ease in
+// and out rather than switching on and off.
 export default function StoryModal() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -85,25 +89,48 @@ export default function StoryModal() {
         Behind this AI Build
       </button>
 
-      <div className={`story-modal${open ? ' open' : ''}`} aria-hidden={!open}>
+      <div className={`story-modal${open ? ' open' : ''}`} aria-hidden={!open} inert={!open}>
         <div className="sm-backdrop" onClick={() => setOpen(false)} />
-        <div className="sm-panel" role="dialog" aria-modal="true" aria-label="Behind the build">
-          <button className="sm-close" onClick={() => setOpen(false)} aria-label="Close">
-            ✕
-          </button>
-          <div className="sm-content">
-            <h2 className="sm-title">How this artefact came to life?</h2>
-            <p>This site is small on purpose. Here is the whole thinking, in three parts.</p>
+        <div className="sm-panel" role="dialog" aria-modal="true" aria-labelledby="sm-title">
+          <div className="sm-hero">
+            {/* the home hero's drifting colour pools, scaled to the panel */}
+            <div className="hw-glow sm-glow" aria-hidden="true">
+              <span className="hw-glow-blob hw-glow-a" />
+              <span className="hw-glow-blob hw-glow-b" />
+              <span className="hw-glow-blob hw-glow-c" />
+              <span className="hw-glow-blob hw-glow-d" />
+              <span className="hw-glow-blob hw-glow-e" />
+            </div>
+            <button className="sm-close" onClick={() => setOpen(false)} aria-label="Close">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
+            </button>
+            <span className="sm-eyebrow">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 1.5l1.6 4.3 4.4 1.7-4.4 1.7L8 13.5 6.4 9.2 2 7.5l4.4-1.7z" fill="currentColor" />
+              </svg>
+              Behind this AI build
+            </span>
+            <h2 className="sm-title" id="sm-title">
+              How this artefact came to life?
+            </h2>
+            <p className="sm-lede">This site is small on purpose. Here is the whole thinking, in three parts.</p>
+          </div>
 
+          <div className="sm-content">
             <div className="sm-acc">
               {SECTIONS.map((s, i) => (
-                <div className={`sm-acc-item${active === i ? ' open' : ''}`} key={i}>
+                <div className={`sm-acc-item${active === i ? ' open' : ''}`} key={i} style={{ ['--i' as string]: i }}>
                   <button
                     className="sm-acc-head"
                     onClick={() => setActive(active === i ? -1 : i)}
                     aria-expanded={active === i}
                   >
-                    <span>{s.title}</span>
+                    <span className="sm-acc-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="sm-acc-t">{s.title}</span>
                     <span className="sm-acc-ic" aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                         <path d="M6 9l6 6 6-6" />

@@ -483,3 +483,8 @@ html.hl-intro .hi-hello,html.hl-intro .hi-story,html.hl-intro .hi-photos,html.hl
 .hi-facts{transition-delay:.45s}
 .hi-logos{transition-delay:.55s}
 @media(prefers-reduced-motion:reduce){html.hl-intro .hi-hello,html.hl-intro .hi-story,html.hl-intro .hi-photos,html.hl-intro .hi-facts,html.hl-intro .hi-logos,html.hl-intro .hi-resume{transform:none}}
+
+/* About hero: no visible title; the one line sits centred in the text column, level with the portrait's middle */
+.ab-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(min-width:861px){.ab-hero-text{justify-self:center;text-align:center;align-self:center;padding-bottom:0}.ab-hero-text .ab-sub{margin:0 auto;max-width:30ch;font-size:clamp(18px,1.7vw,24px);line-height:1.5}}
+@media(max-width:860px){.ab-hero-text .ab-sub{margin:8px auto 0}}
