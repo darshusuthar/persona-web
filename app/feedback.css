@@ -472,3 +472,14 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 .hi-resume:hover svg{transform:translateY(1.5px)}
 .hi-resume:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
 @media(max-width:860px){.hi-resume{top:14px;right:20px;height:36px}}
+
+/* hero entrance after the loading screen (HomeLoader.tsx): while html.hl-intro is set the
+   hero waits hidden a little below; when it's removed each part rises and fades in, in turn */
+.hi-hello,.hi-story,.hi-photos,.hi-facts,.hi-logos{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.hl-intro .hi-hello,html.hl-intro .hi-story,html.hl-intro .hi-photos,html.hl-intro .hi-facts,html.hl-intro .hi-logos,html.hl-intro .hi-resume{opacity:0;transform:translateY(28px);transition:none}
+.hi-story{transition-delay:.12s}
+.hi-photos{transition-delay:.28s}
+.hi-resume{transition:color .2s,opacity .9s cubic-bezier(.2,.7,.2,1) .4s,transform .9s cubic-bezier(.2,.7,.2,1) .4s}
+.hi-facts{transition-delay:.45s}
+.hi-logos{transition-delay:.55s}
+@media(prefers-reduced-motion:reduce){html.hl-intro .hi-hello,html.hl-intro .hi-story,html.hl-intro .hi-photos,html.hl-intro .hi-facts,html.hl-intro .hi-logos,html.hl-intro .hi-resume{transform:none}}

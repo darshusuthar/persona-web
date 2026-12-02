@@ -3,20 +3,22 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // First-load screen for the home page.
 //
-// "Darshan Suthar", big and in pure white over the hero's drifting colour pools,
-// while the page loads. Scrolling is locked. It waits
-// for the full page load (window "load": fonts, images) AND at least MIN_MS,
-// then the white text shrinks onto the hero's name and turns solid, and the
-// loading layer fades away, revealing the hero, whose name sits exactly under it.
+// "Darshan Suthar", big and bold in pure white over the hero's drifting colour pools,
+// while the page loads. Scrolling is locked. It waits for the full page load (window
+// "load": fonts, images) AND at least MIN_MS. Then the name fades out where it is,
+// the loading layer fades away, and the hero rises in from a little below, in turn:
+// "I am Darshan Suthar", the headline, then the rope of photos (and the rest of the
+// hero after it). The hero stays hidden behind the html.hl-intro class until then.
 //
 // Shown only when the browser loads the home page itself, once per visit:
-// arriving at home from any other page on the site skips it.
+// arriving at home from any other page on the site skips it (and the hero shows at once).
 
 const MIN_MS = 4000; // minimum time on the loading screen
 const MAX_MS = 10000; // never hold visitors longer than this, even if a slow image is still loading
-const FILL_MS = 1300; // glass outline → solid text
-const FADE_MS = 1200; // loading layer fades away once the colours match the hero
-const FADE_DELAY = 1100;
+const TEXT_FADE_MS = 500; // the name fades out
+const FADE_DELAY = 250; // then the loading layer starts fading…
+const FADE_MS = 900; // …over this long
+const REVEAL_AT = 250; // and the hero starts rising in
 const NAME = 'Darshan Suthar';
 
 let shownThisVisit = false;
@@ -35,28 +37,11 @@ function isFreshHomeLoad(): boolean {
   }
 }
 
-type Box = { cx: number; cy: number; size: number; spacing: number };
-
-// Where the real hero heading is, so the loader text lines up with it exactly.
-function measureHeading(): Box | null {
-  const h = [...document.querySelectorAll<HTMLElement>('.hi-name, .hw-head .hero-name, .hwm-head .hero-name')].find(
-    (el) => el.offsetParent !== null
-  );
-  if (!h) return null;
-  const r = h.getBoundingClientRect();
-  if (!r.height) return null;
-  const cs = getComputedStyle(h);
-  const scale = h.offsetHeight ? r.height / h.offsetHeight : 1; // the hero scales its heading on load
-  const size = parseFloat(cs.fontSize) * scale;
-  const ls = cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing) * scale;
-  return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, size, spacing: ls };
-}
-
 export default function HomeLoader() {
   const [phase, setPhase] = useState<'loading' | 'filling' | 'done'>(() =>
     shownThisVisit || !isFreshHomeLoad() ? 'done' : 'loading'
   );
-  const [box, setBox] = useState<Box | null>(null);
+  const [ready, setReady] = useState(false); // the name's font has loaded
   const started = useRef(performance.now());
 
   // Lock scrolling and start at the top while the loader is up.
@@ -64,27 +49,21 @@ export default function HomeLoader() {
     if (phase === 'done') return;
     const html = document.documentElement;
     html.classList.add('hl-lock');
+    if (phase === 'loading') html.classList.add('hl-intro'); // keep the hero hidden for its entrance
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
     return () => html.classList.remove('hl-lock');
   }, [phase]);
 
-  // Keep the loader text aligned with the real heading (fonts/layout can shift).
+  // Show the name once its font is ready, so it never flashes in a fallback font.
   useEffect(() => {
     if (phase === 'done') return;
-    let raf = 0;
-    const update = () => {
-      const b = measureHeading();
-      if (b) setBox(b);
-    };
-    update();
-    const t = window.setInterval(update, 250);
-    window.addEventListener('resize', update);
-    document.fonts?.ready.then(update);
+    let alive = true;
+    (document.fonts?.ready ?? Promise.resolve()).then(() => alive && setReady(true));
+    const t = window.setTimeout(() => alive && setReady(true), 1500);
     return () => {
-      window.clearInterval(t);
-      window.removeEventListener('resize', update);
-      cancelAnimationFrame(raf);
+      alive = false;
+      window.clearTimeout(t);
     };
   }, [phase]);
 
@@ -103,8 +82,6 @@ export default function HomeLoader() {
     );
     Promise.all([loaded, minTime]).then(() => {
       if (cancelled) return;
-      const b = measureHeading();
-      if (b) setBox(b);
       setPhase('filling');
     });
     return () => {
@@ -112,26 +89,27 @@ export default function HomeLoader() {
     };
   }, [phase]);
 
-  // Once the fill + fade have played, remove the loader and unlock scrolling.
+  // Hand-off: the name fades, the layer fades, the hero rises in; then remove the
+  // loader and unlock scrolling.
   useEffect(() => {
     if (phase !== 'filling') return;
+    const reveal = window.setTimeout(() => document.documentElement.classList.remove('hl-intro'), REVEAL_AT);
     const t = window.setTimeout(() => setPhase('done'), FADE_DELAY + FADE_MS);
-    return () => window.clearTimeout(t);
+    return () => {
+      window.clearTimeout(reveal);
+      window.clearTimeout(t);
+    };
   }, [phase]);
 
-  if (phase === 'done') return null;
+  // Never leave the hero hidden if the loader goes away early.
+  useEffect(() => () => document.documentElement.classList.remove('hl-intro'), []);
 
-  // While loading, the name sits big in the middle. On hand-off it glides and
-  // shrinks onto the hero's name (the bold "Darshan Suthar" in "I am Darshan Suthar").
-  const style =
-    box && phase === 'filling'
-      ? { left: box.cx, top: box.cy, fontSize: box.size, letterSpacing: box.spacing }
-      : undefined;
+  if (phase === 'done') return null;
 
   return (
     <div
       className={`hl${phase === 'filling' ? ' hl-out' : ''}`}
-      style={{ ['--hl-fill' as string]: `${FILL_MS}ms`, ['--hl-fade' as string]: `${FADE_MS}ms`, ['--hl-fade-delay' as string]: `${FADE_DELAY}ms` }}
+      style={{ ['--hl-text-fade' as string]: `${TEXT_FADE_MS}ms`, ['--hl-fade' as string]: `${FADE_MS}ms`, ['--hl-fade-delay' as string]: `${FADE_DELAY}ms` }}
       aria-live="polite"
       aria-busy={phase === 'loading'}
     >
@@ -144,7 +122,7 @@ export default function HomeLoader() {
         <span className="hw-glow-blob hw-glow-d" />
         <span className="hw-glow-blob hw-glow-e" />
       </div>
-      <svg className={`hl-word${box ? ' ready' : ''}`} style={style} aria-hidden="true">
+      <svg className={`hl-word${ready ? ' ready' : ''}`} aria-hidden="true">
         <defs>
           {/* a very faint grey shimmer that streams across the white letters without
               stopping: a repeating pattern of wide soft bands (one every 1200px)
