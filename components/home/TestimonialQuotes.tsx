@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 type T = {
   id: string | number;
@@ -10,8 +11,9 @@ type T = {
   quote?: string | null;
 };
 
-// Feedback testimonials, in a 3 × 2 grid: a B2B/B2C tab on the top edge, the quote, who said it,
-// then an optional video.
+// Testimonial cards, as slides in the Produx carousel (after the studio banner): a B2B/B2C
+// tag and a Play link (when there's a video) along the top, the quote, then who said it at
+// the bottom. Renders just the cards; the video player opens over the page.
 
 // Names, roles and the one line from each video (transcribed from the testimonial videos;
 // the CMS has older names/roles and no quotes yet); keyed by the CMS name.
@@ -79,9 +81,22 @@ const EXTRA: T[] = [
         },
 ];
 
+// The order the cards appear in, by company (CMS spelling included). Anything not
+// listed goes after these, in CMS order.
+const ORDER = ['StratosX', 'ImpactCraft', 'EasyGTM', 'KreditMind', 'Mumfy', 'SportsHedge'];
+const rank = (company?: string | null) => {
+  const i = ORDER.indexOf(company === 'ImpacrCraft' ? 'ImpactCraft' : (company ?? ''));
+  return i === -1 ? ORDER.length : i;
+};
+
 export default function TestimonialQuotes({ items: cms }: { items: T[] }) {
-  const items = [...(cms ?? []), ...EXTRA];
+  const items = [...(cms ?? []), ...EXTRA]
+    .map((t, i) => ({ t, i }))
+    .sort((a, b) => rank(a.t.company) - rank(b.t.company) || a.i - b.i)
+    .map(({ t }) => t);
   const [video, setVideo] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     document.body.style.overflow = video ? 'hidden' : '';
@@ -95,62 +110,75 @@ export default function TestimonialQuotes({ items: cms }: { items: T[] }) {
   if (!items?.length) return null;
 
   return (
-    <div className="tq">
-      <h3 className="tq-h">What the teams I worked with say</h3>
-      <div className="tq-row">
-        {items.map((t) => (
-          <figure
-            className={`tq-card${KIND[t.company ?? ''] ? ` k-${KIND[t.company ?? ''].toLowerCase()}` : ''}`}
-            key={t.id}
-          >
-            {KIND[t.company ?? ''] ? <span className="tq-kind">{KIND[t.company ?? '']}</span> : null}
-            {/* quote from the CMS, else the line taken from the video; no placeholder on the live site */}
-            {t.quote || PEOPLE[t.person_name ?? '']?.quote ? (
-              <blockquote>{`“${t.quote || PEOPLE[t.person_name ?? '']?.quote}”`}</blockquote>
-            ) : null}
-            <figcaption>
-              <span
-                className="tq-av"
-                style={{ backgroundImage: t.avatar_url ? `url(${t.avatar_url})` : undefined }}
-                aria-hidden="true"
-              >
-                {t.avatar_url ? null : (PEOPLE[t.person_name ?? '']?.name ?? t.person_name ?? '?').charAt(0)}
-              </span>
-              <span className="tq-who">
-                <b>{PEOPLE[t.person_name ?? '']?.name ?? t.person_name}</b>
-                <span>
-                  {PEOPLE[t.person_name ?? '']?.role}
-                  {PEOPLE[t.person_name ?? '']?.role && t.company ? ', ' : null}
-                  {t.company && SITE[t.company] ? (
-                    <a className="tq-co" href={SITE[t.company]} target="_blank" rel="noopener noreferrer">
-                      {t.company === 'ImpacrCraft' ? 'ImpactCraft' : t.company}
-                    </a>
-                  ) : (
-                    t.company
-                  )}
-                </span>
-              </span>
-            </figcaption>
+    <>
+      {items.map((t) => (
+        <figure
+          className={`tq-card${KIND[t.company ?? ''] ? ` k-${KIND[t.company ?? ''].toLowerCase()}` : ''}`}
+          key={t.id}
+        >
+          {/* top row: B2B/B2C on the left, Play (when there's a video) on the right */}
+          <div className="tq-top">
+            {KIND[t.company ?? ''] ? <span className="tq-kind">{KIND[t.company ?? '']}</span> : <span />}
             {t.video_url ? (
-              <button className="tq-watch" onClick={() => setVideo(t.video_url)}>
-                ▶ Watch
+              <button
+                className="tq-play"
+                onClick={() => setVideo(t.video_url)}
+                aria-label={`Play video from ${PEOPLE[t.person_name ?? '']?.name ?? t.person_name}`}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M5 3.4v9.2a.6.6 0 0 0 .9.5l7.4-4.6a.6.6 0 0 0 0-1L5.9 2.9a.6.6 0 0 0-.9.5z" fill="currentColor" />
+                </svg>
+                Play
               </button>
             ) : null}
-          </figure>
-        ))}
-      </div>
-
-      <div className={`vid-modal${video ? ' open' : ''}`} aria-hidden={!video}>
-        <div className="vid-backdrop" onClick={() => setVideo(null)} />
-        <div className="vid-frame">
-          <button className="vid-close" onClick={() => setVideo(null)} aria-label="Close video">
-            ✕
-          </button>
-          <div className="vid-embed">
-            {video && <video src={video} controls autoPlay playsInline preload="metadata" />}
           </div>
-        </div>
-      </div>
-    </div>
+          {/* quote from the CMS, else the line taken from the video; no placeholder on the live site */}
+          {t.quote || PEOPLE[t.person_name ?? '']?.quote ? (
+            <blockquote>{`“${t.quote || PEOPLE[t.person_name ?? '']?.quote}”`}</blockquote>
+          ) : null}
+          <figcaption>
+            <span
+              className="tq-av"
+              style={{ backgroundImage: t.avatar_url ? `url(${t.avatar_url})` : undefined }}
+              aria-hidden="true"
+            >
+              {t.avatar_url ? null : (PEOPLE[t.person_name ?? '']?.name ?? t.person_name ?? '?').charAt(0)}
+            </span>
+            <span className="tq-who">
+              <b>{PEOPLE[t.person_name ?? '']?.name ?? t.person_name}</b>
+              <span>
+                {PEOPLE[t.person_name ?? '']?.role}
+                {PEOPLE[t.person_name ?? '']?.role && t.company ? ', ' : null}
+                {t.company && SITE[t.company] ? (
+                  <a className="tq-co" href={SITE[t.company]} target="_blank" rel="noopener noreferrer">
+                    {t.company === 'ImpacrCraft' ? 'ImpactCraft' : t.company}
+                  </a>
+                ) : (
+                  t.company
+                )}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+
+      {/* the player opens over the whole page, so it lives on <body>, not in the carousel */}
+      {mounted
+        ? createPortal(
+            <div className={`vid-modal${video ? ' open' : ''}`} aria-hidden={!video}>
+              <div className="vid-backdrop" onClick={() => setVideo(null)} />
+              <div className="vid-frame">
+                <button className="vid-close" onClick={() => setVideo(null)} aria-label="Close video">
+                  ✕
+                </button>
+                <div className="vid-embed">
+                  {video && <video src={video} controls autoPlay playsInline preload="metadata" />}
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
+    </>
   );
 }

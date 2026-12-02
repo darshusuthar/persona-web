@@ -3,12 +3,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // First-load screen for the home page.
 //
-// "Darshan Suthar" in pure white over the hero's drifting colour pools, while
-// the page loads. Scrolling is locked. It waits
+// "Darshan Suthar", big and in pure white over the hero's drifting colour pools,
+// while the page loads. Scrolling is locked. It waits
 // for the full page load (window "load": fonts, images) AND at least MIN_MS,
-// then the white text turns into the solid heading and the loading layer
-// fades away,
-// revealing the hero, whose heading sits exactly under the loader's text.
+// then the white text shrinks onto the hero's name and turns solid, and the
+// loading layer fades away, revealing the hero, whose name sits exactly under it.
 //
 // Shown only when the browser loads the home page itself, once per visit:
 // arriving at home from any other page on the site skips it.
@@ -122,10 +121,12 @@ export default function HomeLoader() {
 
   if (phase === 'done') return null;
 
-  // Before the heading has been measured (very first paint), centre the text.
-  const style = box
-    ? { left: box.cx, top: box.cy, fontSize: box.size, letterSpacing: box.spacing }
-    : undefined;
+  // While loading, the name sits big in the middle. On hand-off it glides and
+  // shrinks onto the hero's name (the bold "Darshan Suthar" in "I am Darshan Suthar").
+  const style =
+    box && phase === 'filling'
+      ? { left: box.cx, top: box.cy, fontSize: box.size, letterSpacing: box.spacing }
+      : undefined;
 
   return (
     <div

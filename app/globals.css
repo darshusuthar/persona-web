@@ -1591,7 +1591,8 @@ html:has(.hl:not(.hl-out)),html:has(.hl:not(.hl-out)) body,html.hl-lock,html.hl-
   transform:translate(-50%,-50%);font-size:calc(clamp(46px,6.6vw,98px) * 1.15);letter-spacing:-.03em;
   opacity:0;transition:opacity .6s ease}
 .hl-word.ready{opacity:1}
-.hl-word text{font-family:var(--font-poppins),sans-serif;font-weight:700;
+/* same Inter as the hero's name, so the hand-off lines up */
+.hl-word text{font-family:var(--font-inter),system-ui,sans-serif;font-weight:600;
   transition:fill-opacity var(--hl-fill,1300ms) cubic-bezier(.4,0,.2,1),stroke-opacity var(--hl-fill,1300ms) cubic-bezier(.4,0,.2,1),opacity var(--hl-fill,1300ms) cubic-bezier(.4,0,.2,1)}
 /* loading: pure white name over the hero's own colour pools (same colours and strength as the hero) */
 .hl .hl-glow{z-index:0}
@@ -1600,7 +1601,7 @@ html:has(.hl:not(.hl-out)),html:has(.hl:not(.hl-out)) body,html.hl-lock,html.hl-
 .hl-word .hl-shimmer{fill:url(#hl-shimmer);stroke:none;transition:opacity .5s ease}
 .hl-out .hl-word .hl-shimmer{opacity:0}
 /* hand-off: the name turns from white into the solid heading */
-.hl-out .hl-word{filter:none}
+.hl-out .hl-word{filter:none;transition:opacity .6s ease,left var(--hl-fill,1300ms) cubic-bezier(.65,0,.25,1),top var(--hl-fill,1300ms) cubic-bezier(.65,0,.25,1),font-size var(--hl-fill,1300ms) cubic-bezier(.65,0,.25,1),letter-spacing var(--hl-fill,1300ms) cubic-bezier(.65,0,.25,1)}
 .hl-out .hl-word .hl-line{fill:var(--ink)}
 @media (max-width:860px){
   .hl-word{top:40vh;font-size:clamp(34px,9vw,48px)}

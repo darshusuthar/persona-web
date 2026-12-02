@@ -108,7 +108,7 @@ export const OVERVIEW: Record<string, Overview> = {
 };
 
 // Order of the cards on the home page.
-export const CARD_ORDER = ['gold-sip', 'impactcraft', 'checkout', 'builder'];
+export const CARD_ORDER = ['impactcraft', 'gold-sip', 'checkout', 'builder'];
 
 // Copy simplifications applied to the CMS text in this version only.
 export const COPY_FIXES: [string, string][] = [

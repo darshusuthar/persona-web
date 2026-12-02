@@ -1,29 +1,24 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { Caveat } from 'next/font/google';
+import { useEffect, useRef } from 'react';
 import { img } from '@/lib/media';
 
-// "Built what I believed in." — the founder section (teem.fit).
-// The right-hand window is a live mini teem.fit page: interview rounds bounce
-// around chaotically on the left; one calm assessment round on the right, with
-// the visibility counter climbing 5 → 100 when the card scrolls into view.
+// The founder section (teem.fit), told as you scroll: the title and subtitle fade in
+// at the top of the section while the closed laptop rises from below with them. Seen
+// straight on, at eye level, like Apple's product shots. Only once the section pins
+// (title held at the top) does the lid lift, showing the top of the teem.fit home page;
+// once it's fully open, the page scrolls down to its footer as you scroll. "Prove it
+// once" and the two buttons follow under the laptop.
+//
+// Screen: public/images/teem-fit/teem-fit-screen.jpg, a full-page capture of
+// www.teem.fit (1440px wide, top to footer).
 
-const caveat = Caveat({ subsets: ['latin'], weight: ['600'], display: 'swap' });
+const SCREEN = '/images/teem-fit/teem-fit-screen.jpg';
 
-const ROUND_COLORS = ['#7c8a3a', '#5f7c95', '#8a6a3a', '#7a5a6a', '#56757a', '#4f5f95', '#6f7f6f', '#8a5a4a'];
-const ROUNDS = [
-  'Portfolio round',
-  'Screening round',
-  'Take-home task',
-  'HR round',
-  'Portfolio round',
-  'Culture fit',
-  'Screening round',
-  'Design task',
-];
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+const ease = (n: number) => (n < 0.5 ? 4 * n * n * n : 1 - Math.pow(-2 * n + 2, 3) / 2);
 
 const Mark = ({ size = 22 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round">
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
     <circle cx="12" cy="12" r="9" />
     <circle cx="12" cy="10" r="3" />
     <path d="M6.5 18.5c1.4-2.2 3.3-3.2 5.5-3.2s4.1 1 5.5 3.2" />
@@ -31,192 +26,129 @@ const Mark = ({ size = 22 }: { size?: number }) => (
 );
 
 export default function FounderSection() {
-  const pitRef = useRef<HTMLDivElement>(null);
-  const winRef = useRef<HTMLDivElement>(null);
-  const [count, setCount] = useState(5);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  // Interview rounds bouncing around the left box.
+  // Scroll progress → CSS variables on the track:
+  // --a title fades in, --b the laptop comes up with it, --c lid opens,
+  // --d the screen scrolls down the page once the lid is open.
   useEffect(() => {
-    const pit = pitRef.current;
-    if (!pit) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pills = Array.from(pit.querySelectorAll<HTMLSpanElement>('.fd-pill'));
-    let seed = 11;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const P = pills.map((e) => ({
-      e,
-      x: rnd() * Math.max(1, pit.clientWidth - 90),
-      y: rnd() * Math.max(1, pit.clientHeight - 20),
-      vx: (rnd() < 0.5 ? -1 : 1) * (18 + rnd() * 22),
-      vy: (rnd() < 0.5 ? -1 : 1) * (14 + rnd() * 18),
-      r: rnd() * 40 - 20,
-      vr: (rnd() - 0.5) * 30,
-    }));
-    const place = () =>
-      P.forEach((p) => (p.e.style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.r}deg)`));
-    if (reduce) {
-      place();
+    const track = trackRef.current;
+    if (!track) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      track.classList.add('still');
+      ['--a', '--b', '--c', '--d'].forEach((k) => track.style.setProperty(k, '1'));
       return;
     }
+    // The stage is a full screen tall; measure the empty space under the open laptop
+    // so the pitch below can tuck up into it (--gap).
+    const stage = track.firstElementChild as HTMLElement | null;
+    const mac = stage?.querySelector<HTMLElement>('.fdl-mac');
+    const measure = () => {
+      if (!stage || !mac) return;
+      const bottom = mac.offsetTop + mac.offsetHeight + mac.offsetWidth * 0.05; // base + feet below the hinge
+      track.parentElement?.style.setProperty('--gap', `${Math.max(0, stage.clientHeight - bottom)}px`);
+    };
+    measure();
     let raf = 0;
-    let lt = 0;
-    let running = false;
-    const step = (ms: number) => {
-      const t = ms / 1000;
-      const dt = Math.min(0.05, t - (lt || t));
-      lt = t;
-      const W = pit.clientWidth, H = pit.clientHeight;
-      P.forEach((p) => {
-        const w = p.e.offsetWidth, h = p.e.offsetHeight;
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.r += p.vr * dt;
-        if (p.x < -w * 0.3) { p.x = -w * 0.3; p.vx *= -1; }
-        if (p.x > W - w * 0.7) { p.x = W - w * 0.7; p.vx *= -1; }
-        if (p.y < -4) { p.y = -4; p.vy *= -1; }
-        if (p.y > H - h + 4) { p.y = H - h + 4; p.vy *= -1; }
-        if (p.r > 28 || p.r < -28) p.vr *= -1;
-      });
-      place();
-      raf = requestAnimationFrame(step);
+    const update = () => {
+      raf = 0;
+      const r = track.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const enter = clamp(1 - r.top / vh); // 0 as the track's top reaches the bottom of the screen, 1 at the top
+      const t = clamp(-r.top / Math.max(1, r.height - vh)); // progress while the stage is pinned
+      // the title and the closed laptop arrive together, as the section scrolls in
+      track.style.setProperty('--a', clamp((enter - 0.3) / 0.45).toFixed(4));
+      track.style.setProperty('--b', ease(clamp((enter - 0.3) / 0.6)).toFixed(4));
+      // the lid starts opening as soon as the section pins
+      track.style.setProperty('--c', ease(clamp((t - 0.02) / 0.38)).toFixed(4));
+      // the page scrolls at an even pace, starting at its very top
+      track.style.setProperty('--d', clamp((t - 0.44) / 0.52).toFixed(4));
     };
-    // Only animate while the section is on screen.
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !running) {
-        running = true;
-        lt = 0;
-        raf = requestAnimationFrame(step);
-      } else if (!e.isIntersecting && running) {
-        running = false;
-        cancelAnimationFrame(raf);
-      }
-    });
-    io.observe(pit);
-    place();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
     return () => {
-      io.disconnect();
       cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  // Visibility counter 5 → 100 each time the window comes into view.
-  useEffect(() => {
-    const win = winRef.current;
-    if (!win) return;
-    let raf = 0;
-    const run = () => {
-      const s = performance.now();
-      const f = (n: number) => {
-        const k = Math.min(1, (n - s) / 1600);
-        const e = 1 - Math.pow(1 - k, 3);
-        setCount(Math.round(5 + 95 * e));
-        if (k < 1) raf = requestAnimationFrame(f);
-      };
-      raf = requestAnimationFrame(f);
-    };
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && run()), { threshold: 0.5 });
-    io.observe(win);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
   return (
-    <section className="fd" id="founder" data-nav="light">
-      <div className="wrap">
-        <div className="fd-head">
-          <h2 className="fd-h2">Built teem.fit from scratch.</h2>
-          <p className="fd-sub">
-            A hiring platform for designers. I took it from idea to launch myself, with an extended tech team.
-          </p>
-        </div>
-
-        <article className="fd-venture">
-          <div className="fd-copy">
-            <div className="fd-brand">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="fd-logo" src={img('teem-fit/teem-fit%20logo.png')} alt="teem.fit" />
-            </div>
-            <h3 className="fd-h3">
-              Prove it once.
-              <span className="fd-h3-sub">Get seen by every team.</span>
-            </h3>
-            <p className="fd-desc">
-              India&apos;s biggest home for pre-assessed designers. Teams hire from a ranked shortlist of proven talent,
-              so no one repeats the work.
+    <section className="fd fdl" id="founder" data-nav="light">
+      <div className="fdl-track" ref={trackRef}>
+        <div className="fdl-stage">
+          <div className="wrap fdl-head">
+            <h2 className="fd-h2">Built teem.fit from scratch.</h2>
+            <p className="fd-sub">
+              A hiring platform for designers. I took it from idea to launch myself, with an extended tech team.
             </p>
-            <div className="fd-cta">
-              <a className="fd-btn pri" href="/teem-fit">
-                The origin story <span className="ar">→</span>
-              </a>
-              <a className="fd-btn ghost" href="https://www.teem.fit" target="_blank" rel="noopener">
-                Visit teem.fit ↗
-              </a>
-            </div>
           </div>
 
-          <div className="fd-stage" aria-hidden="true">
-            <div className="fd-win" ref={winRef}>
-              <div className="fd-bar">
-                <span />
-                <span />
-                <span />
-                <em>teem.fit</em>
-              </div>
-              <div className="fd-nav">
-                <div className="fd-lg">
-                  <Mark size={16} />
-                  teem.fit
-                </div>
-                {/* audience toggle: always set to Designer */}
-                <div className="fd-tog d">
-                  <span>Hiring manager</span>
-                  <span className="sw" />
-                  <span className="on">Designer</span>
-                </div>
-                <span className="fd-join">Join Now</span>
-              </div>
-              <div className="fd-hero">
-                <div className="q">Are you still doing</div>
-                <div className="big">HARD WORK</div>
-                <div className={`fd-labels ${caveat.className}`}>
-                  <span>↙ here?</span>
-                  <span>instead of here ↘</span>
-                </div>
-                <div className="fd-boxes">
-                  <div className="fd-box">
-                    <div className="fd-pit" ref={pitRef}>
-                      {ROUNDS.map((r, i) => (
-                        <span className="fd-pill" key={i} style={{ background: ROUND_COLORS[i] }}>
-                          {r}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="fd-vis">
-                      <small>Only visible to</small>
-                      <b>5 companies</b>
-                    </div>
-                  </div>
-                  <div className="fd-box good">
-                    <div className="fd-calm">
-                      <span className="ar">
-                        <i />
-                        Assessment round
-                      </span>
-                      <span className={`sig ${caveat.className}`}>teem.fit</span>
-                    </div>
-                    <div className="fd-vis">
-                      <small>Get visible to</small>
-                      <b>{count} companies</b>
-                    </div>
+          <div className="fdl-mac" aria-hidden="true">
+            <div className="fdl-mac-3d">
+              {/* lid: hinged at the bottom; stacked layers give it thickness */}
+              <div className="fdl-lid">
+                <div className="fdl-lid-front">
+                  <span className="fdl-cam" />
+                  <div className="fdl-screen">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="fdl-shot" src={SCREEN} alt="" />
+                    <span className="fdl-glare" />
                   </div>
                 </div>
+                <div className="fdl-lid-back">
+                  <Mark size={36} />
+                </div>
+                {/* the lid's thickness, as stacked layers of its rounded shape */}
+                {[1, 2, 3, 4, 5, 6, 7].map((k) => (
+                  <span key={k} className="fdl-lid-s" style={{ ['--k' as string]: k }} />
+                ))}
+                <span className="fdl-lid-edge" />
+              </div>
+              {/* base: its front face, as far forward as the closed lid reaches */}
+              <div className="fdl-base">
+                <span className="fdl-notch" />
+                <span className="fdl-foot l" />
+                <span className="fdl-foot r" />
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-        </article>
+      <div className="wrap fdl-after">
+        <div className="fdl-pitch">
+          <div className="fd-brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="fd-logo" src={img('teem-fit/teem-fit%20logo.png')} alt="teem.fit" />
+          </div>
+          <h3 className="fd-h3">
+            Prove it once.
+            <span className="fd-h3-sub">Get seen by every team.</span>
+          </h3>
+        </div>
+        <div className="fdl-pitch">
+          <p className="fd-desc">
+            India&apos;s biggest home for pre-assessed designers. Teams hire from a ranked shortlist of proven talent,
+            so no one repeats the work.
+          </p>
+          <div className="fd-cta">
+            <a className="fd-btn pri" href="/teem-fit">
+              The origin story <span className="ar">→</span>
+            </a>
+            <a className="fd-btn ghost" href="https://www.teem.fit" target="_blank" rel="noopener">
+              Visit teem.fit ↗
+            </a>
+          </div>
+        </div>
         {/* "How I built it" steps hidden for now: <TeemStory /> */}
       </div>
     </section>

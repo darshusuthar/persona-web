@@ -16,26 +16,27 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 
 /* ===== Hero (centred: name, one paragraph, logos, then one row of photos) ===== */
 /* roomy, but shorter than the screen so the next section peeks in and the page reads as scrollable */
-.hi{position:relative;overflow:hidden;padding:128px 0 88px;background:#fff}
+.hi{position:relative;overflow:hidden;padding:128px 0 48px;background:#fff}
 .hi .wrap{position:relative;z-index:1}
 .hi-text{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0 0}
 .hi-name{white-space:nowrap;font-size:clamp(40px,5.6vw,78px);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 14px;color:var(--ink)}
 .hi-p{font-size:19px;line-height:1.65;color:#3a3a42;margin:0;max-width:1040px;text-wrap:balance}
 .hi-p strong{font-weight:600;color:var(--ink)}
-.hi-logos{margin-top:18px;width:min(520px,100%)}
+.hi-logos{margin:64px auto 0;width:min(520px,100%)}
+.hi-sub{margin:6px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.45;font-weight:500;color:#4a4a52;text-wrap:balance}
 .hi-logos-k{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 /* always one line: the row shrinks every logo evenly if it gets narrow */
 .hi-logos-row{--lg:20px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--lg);container-type:inline-size}
 .hi-logos-row .brand-logo{height:calc(var(--h) * min(1px, (100cqw - 4 * var(--lg)) / 470))}
 /* three groups: name + line + logos (tight), photos, story columns (spaced apart) */
-.hi-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:84px}
+.hi-photos{margin-top:80px}
 /* four columns under the photos: what each hat means, with its proof number */
-.hi-facts{list-style:none;margin:88px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);text-align:left}
+.hi-facts{list-style:none;margin:88px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1.1fr);text-align:left}
 .hi-facts li{padding:4px 28px 0;border-left:1px solid rgba(0,0,0,.08)}
 .hi-facts li:first-child{padding-left:0;border-left:0}
 .hi-facts li:last-child{padding-right:0}
 .hi-fk{display:block;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.hi-fn{display:block;margin:10px 0 8px;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.hi-fn{display:block;margin:10px 0 8px;white-space:nowrap;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
 .hi-fd{margin:0;font-size:15px;line-height:1.6;color:#4a4a52}
 .hi-ph{position:relative;border-radius:18px;overflow:hidden;background:#eee;aspect-ratio:1/1}
 .hi-layer{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity 1.2s ease}
@@ -45,7 +46,9 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 .hi-cap b{font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hi-cap span{font-size:12px;line-height:1.3;color:rgba(255,255,255,.72)}
 .hi-ph:hover .hi-cap{opacity:1;transform:none}
-@media(max-width:900px){.hi-facts{grid-template-columns:1fr 1fr;row-gap:30px;margin-top:52px}.hi-facts li:nth-child(odd){padding-left:0;border-left:0}.hi-facts li:nth-child(even){padding-right:0}.hi{padding:96px 0 32px}.hi-p{font-size:16.5px}.hi-photos{grid-template-columns:1fr 1fr;margin-top:56px}.hi-logos-row{--lg:10px}}
+/* Under 1050px three columns can't keep equal heights: the lead role takes the full row, founder and host share the next. */
+@media(max-width:1049px){.hi-facts{grid-template-columns:1fr 1fr;row-gap:32px}.hi-facts li:first-child{grid-column:1/-1;padding-right:0}.hi-facts li:first-child .hi-fd{max-width:62ch}.hi-facts li:nth-child(2){padding-left:0;border-left:0}}
+@media(max-width:900px){.hi-facts{margin-top:52px}.hi-logos{margin-top:48px}.hi{padding:96px 0 32px}.hi-p{font-size:16.5px}.hi-photos{margin-top:56px}.hi-logos-row{--lg:10px}}
 
 /* ===== About (home) ===== */
 .ha{border-top:1px solid var(--line)}
@@ -197,6 +200,12 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 /* ===== Podcast (photo of a real episode, pitch on the wall between host and guest) ===== */
 .yt2{position:relative;padding:0;background:#ece9e6;overflow:hidden;aspect-ratio:16/9;min-height:620px;max-height:960px;width:100%}
 .yt2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
+/* on narrower desktop screens the copy is large next to the photo, so the photo zooms in
+   towards the wall (from a point just above the table) to keep plain wall behind the text;
+   wide monitors show the whole room */
+.yt2-bg{transform-origin:50% 42%}
+@media(max-width:1900px) and (min-width:861px){.yt2-bg{transform:scale(1.15)}}
+@media(max-width:1700px) and (min-width:861px){.yt2-bg{transform:scale(1.3)}}
 /* soft light veil over the wall so the text always reads, fading out before the people */
 .yt2::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 34% 40% at 50% 30%,rgba(250,248,246,.86),rgba(250,248,246,0) 100%)}
 .yt2-copy{position:absolute;z-index:2;left:50%;top:15%;transform:translateX(-50%);width:min(620px,48%);text-align:center}
@@ -274,8 +283,8 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 .pcast-page .pod-hero-title{max-width:none}
 @media(max-width:640px){.pcast-page .pod-hero-title br{display:none}}
 
-/* hero bottom padding matches the Shipped work section's top padding */
-@media(max-width:860px){.hi{padding-bottom:64px}}
+/* hero bottom padding: just enough room under the logo row */
+@media(max-width:860px){.hi{padding-bottom:40px}}
 /* section subtitles use the full container width */
 #produx .px-sub,#work .px-sub{max-width:none}
 
@@ -288,3 +297,178 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 @media(max-width:560px){.wk-head{flex-wrap:wrap;row-gap:8px}.wk-meta{white-space:normal;flex-wrap:wrap}}
 
 @media(max-width:520px){.hi-facts{grid-template-columns:1fr;row-gap:22px}.hi-facts li{padding:0 0 0 0;border-left:0}.hi-facts li+li{padding-top:22px;border-top:1px solid rgba(0,0,0,.08)}.hi-fn{font-size:22px}}
+
+/* Hero photos: four cards hanging from a rope (components/home/HeroPhotos.tsx).
+   Each card sways on its string, tilts towards the pointer and flips to a new photo. */
+.hr-narrow{display:none}
+.hr-row{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;padding-bottom:36px}
+.hr-row+.hr-row{margin-top:4px}
+.hr-rope{position:absolute;top:0;left:-30%;width:160%;overflow:visible;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 15%,#000 85%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 15%,#000 85%,transparent 99%)}
+.hr-rope path{fill:none;stroke:#b4b4be;stroke-width:1.5;stroke-linecap:round}
+.hr-col{padding:var(--pin) 16px 0}
+.hr-swing{position:relative;padding-top:var(--drop);transform-origin:50% 0;animation:hr-sway var(--sway-d) ease-in-out var(--sway-o) infinite alternate}
+@keyframes hr-sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.hr-col:hover .hr-swing{animation-play-state:paused}
+.hr-string{position:absolute;left:50%;top:0;width:1.5px;height:calc(var(--drop) + 4px);margin-left:-.75px;background:#b4b4be}
+.hr-pin{position:absolute;left:50%;top:-3.5px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#d4d4db;box-shadow:inset 0 0 0 1.5px #a8a8b2}
+.hr-tilt{position:relative;display:block;cursor:pointer;border-radius:18px;transform-style:preserve-3d;transform:perspective(900px) translateY(var(--lift,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.hr-tilt:hover{--lift:-6px;transition-duration:.2s}
+.hr-tilt:focus{outline:none}
+.hr-tilt:focus-visible .hr-face{outline:2px solid var(--ink);outline-offset:3px}
+.hr-clip{position:absolute;left:50%;top:-8px;z-index:2;width:24px;height:15px;margin-left:-12px;border-radius:4px;background:linear-gradient(#f1f1f4,#c9c9d1);box-shadow:0 1px 2px rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.06)}
+.hr-clip::after{content:"";position:absolute;left:50%;top:3px;width:8px;height:3px;margin-left:-4px;border-radius:2px;background:rgba(0,0,0,.16)}
+.hr-flip{position:relative;aspect-ratio:4/5;transform-style:preserve-3d;transform:rotateY(var(--turn,0deg));transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+/* the frame: white card stock with light falling from the top left (a soft gradient,
+   a bright top edge, a slightly darker bottom edge, a hairline outline and a faint
+   sheen), and the photo set into it with a thin inner shadow */
+.hr-face{position:absolute;inset:0;padding:8px;border-radius:18px;background:linear-gradient(155deg,#fff 0%,#f8f8fa 40%,#ebebef 100%);-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.85),inset 0 -1.5px 1px rgba(0,0,0,.07),inset -1px 0 0 rgba(0,0,0,.035),0 0 0 1px rgba(20,20,40,.07),0 1px 1px rgba(20,20,40,.06),0 4px 12px rgba(20,20,40,.07),0 22px 44px -20px rgba(20,20,40,.38)}
+.hr-face::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 72%,rgba(255,255,255,.5) 100%)}
+.hr-back{transform:rotateY(180deg)}
+.hr-img{display:block;width:100%;height:100%;border-radius:12px;background:#ececf0 center/cover no-repeat;position:relative;box-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(0,0,0,.05)}
+.hr-img::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.09),inset 0 2px 4px rgba(0,0,0,.22),inset 0 -1px 0 rgba(255,255,255,.18)}
+.hr-shine{position:absolute;inset:0;border-radius:18px;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s ease;transform:translateZ(1px)}
+.hr-tilt:hover .hr-shine{opacity:1}
+@media(max-width:640px){.hr-wide{display:none}.hr-narrow{display:block}.hr-col{padding:var(--pin) 8px 0}.hr-face{padding:6px;border-radius:14px}.hr-img{border-radius:9px}.hr-tilt,.hr-shine{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.hr-swing{animation:none}.hr-flip,.hr-tilt{transition:none}}
+
+/* Hero heading: a small "I am Darshan Suthar" over the two-line story */
+.hi-h{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hi-hello{font-family:var(--font-inter),system-ui,sans-serif;font-size:clamp(18px,1.7vw,23px);line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#55555e}
+.hi-hello .hi-name{display:inline;margin:0;font-size:inherit;font-weight:600;font-style:normal;letter-spacing:-.01em;line-height:inherit;white-space:nowrap;color:var(--ink)}
+.hi-story{display:block;max-width:19em;font-size:clamp(28px,4.4vw,58px);line-height:1.24;letter-spacing:-.03em;font-weight:700;color:var(--ink);text-wrap:balance}
+
+/* Shipped work: a full-width sideways carousel. The current card sits in the middle,
+   the ones either side peek in, faded; arrows sit at the end of the title row. */
+.wk,#produx{overflow-x:clip}
+.wk-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wk-nav{display:flex;gap:10px;flex:none}
+.wk-arrow{width:48px;height:48px;border-radius:50%;border:1px solid #dcdce2;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s,transform .2s}
+.wk-arrow svg{width:18px;height:18px}
+.wk-arrow:hover:not(:disabled){border-color:#bdbdc6;transform:translateY(-1px)}
+.wk-arrow:disabled{opacity:.35;cursor:default}
+.wk-arrow:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wk-track{--cw:min(calc(var(--maxw) - 48px),84vw);position:relative;display:flex;gap:24px;margin:40px calc(50% - 50vw) -48px;padding:8px calc(50vw - var(--cw) / 2) 48px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+.wk-track::-webkit-scrollbar{display:none}
+.wk-track>*{scroll-snap-align:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,opacity .45s ease}
+.wk-track>.wk-card{flex:0 0 var(--cw)}
+.wk-track>.off{opacity:.45;transform:scale(.96)}
+.wk-track>.off:hover{opacity:.7}
+@media(max-width:1200px) and (min-width:861px){#work .wk-body{padding:36px 40px}#work .wk-title{font-size:24px}}
+@media(max-width:860px){.wk-track{--cw:80vw;gap:14px;margin-top:28px}.wk-arrow{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.wk-track{scroll-behavior:auto}}
+
+/* Hero photo pop-up: the photo bigger, in the same white frame, with a raised
+   round close button mounted in a little socket on the frame's top-right corner */
+.hp-lb{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:40px 32px;background:rgba(16,16,24,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:zoom-out;animation:hp-lb-in .28s ease backwards}
+.hp-lb.out{opacity:0;transition:opacity .28s ease}
+@keyframes hp-lb-in{from{opacity:0}}
+@keyframes hp-lb-pop{from{transform:translateY(18px) scale(.94)}}
+.hp-lb-frame{position:relative;margin:0;padding:12px;border-radius:26px;cursor:default;background:linear-gradient(155deg,#fff 0%,#f8f8fa 40%,#ebebef 100%);box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.85),inset 0 -2px 1px rgba(0,0,0,.07),0 0 0 1px rgba(20,20,40,.08),0 2px 4px rgba(0,0,0,.08),0 40px 90px -24px rgba(0,0,0,.55);animation:hp-lb-pop .45s cubic-bezier(.2,.9,.25,1.12) backwards;transition:transform .28s ease}
+.hp-lb.out .hp-lb-frame{transform:translateY(12px) scale(.96)}
+.hp-lb-photo{position:relative;display:block;border-radius:16px;overflow:hidden;background:#ececf0}
+.hp-lb-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.09),inset 0 2px 5px rgba(0,0,0,.24)}
+.hp-lb-photo img{display:block;width:auto;height:auto;max-width:min(calc(100vw - 88px),1100px);max-height:calc(100vh - 128px);max-height:calc(100dvh - 128px)}
+.hp-lb-close{position:absolute;top:-16px;right:-16px;width:46px;height:46px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#2a2a32;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 28%,#fff 0%,#f1f1f4 38%,#d6d6dd 100%);box-shadow:inset 0 1px 1px #fff,inset 0 -3px 4px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.1),0 3px 4px rgba(0,0,0,.18),0 10px 18px -6px rgba(0,0,0,.35);transition:transform .12s ease,box-shadow .12s ease}
+/* the socket the button sits in, so it reads as fixed to the frame */
+.hp-lb-close::before{content:"";position:absolute;inset:-5px;z-index:-1;border-radius:50%;background:linear-gradient(160deg,#e4e4e9,#fafafb 55%,#d9d9df);box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 1px 0 rgba(255,255,255,.9)}
+.hp-lb-close svg{width:16px;height:16px}
+.hp-lb-close:hover{background:radial-gradient(circle at 34% 28%,#fff 0%,#f6f6f8 42%,#dedee4 100%)}
+.hp-lb-close:active{transform:translateY(1.5px);box-shadow:inset 0 2px 4px rgba(0,0,0,.16),inset 0 -1px 1px rgba(255,255,255,.6),0 0 0 1px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.18)}
+.hp-lb-close:focus{outline:none}
+.hp-lb-close:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+@media(max-width:640px){.hp-lb{padding:28px 18px}.hp-lb-frame{padding:8px;border-radius:18px}.hp-lb-photo{border-radius:11px}.hp-lb-photo img{max-width:calc(100vw - 52px)}.hp-lb-close{top:-14px;right:-10px;width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.hp-lb,.hp-lb-frame{animation:none;transition:none}}
+
+/* teem.fit section, told on scroll (components/home/FounderSection.tsx). The track is tall;
+   the stage inside it stays pinned while --a..--d (0 → 1, set from scroll) play:
+   --a title fades in, --b the closed laptop comes up, --c the lid opens,
+   --d the screen scrolls down the whole teem.fit page, top to footer. */
+#founder.fdl{padding:0 0 168px}
+.fdl-track{position:relative;height:360vh}
+.fdl-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:96px}
+.fdl-head{text-align:center;will-change:transform,opacity;opacity:var(--a,0);transform:translateY(calc((1 - var(--a,0)) * 28px))}
+#founder .fdl-head .fd-sub{margin:16px auto 0;max-width:58ch}
+
+/* The laptop, seen straight on at eye level (the eye sits at the hinge), in midnight.
+   --w its width. The lid is hinged at the bottom: -90deg is shut, lying forward over
+   the base, so only its top edge shows above the base's front face; 0deg is open.
+   The base's front face sits as far forward as the shut lid reaches (the lid's height).
+   A long perspective (8 x width) keeps it close to a telephoto product shot. */
+.fdl-mac{--w:min(980px,86vw,calc((100vh - 290px) * 1.42));--lh:calc(var(--w) * .63);--t:max(5px,calc(var(--w) * .0085));position:relative;width:var(--w);margin-top:clamp(28px,6vh,88px);perspective:calc(var(--w) * 8);perspective-origin:50% 100%;opacity:min(1,calc(var(--b,0) * 1.6));transform:translateY(calc((1 - var(--b,0)) * 60vh - (1 - var(--c,0)) * var(--lh) * .5));will-change:transform,opacity}
+.fdl-mac-3d{position:relative;width:100%;height:var(--lh);transform-style:preserve-3d}
+/* the lid arrives shut and opens with --c, which only starts once the section is pinned */
+.fdl-lid{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(calc(-90deg + var(--c,0) * 90deg))}
+.fdl-mac-3d{--r:calc(var(--w) * .022)}
+.fdl-lid-front,.fdl-lid-back{position:absolute;inset:0;border-radius:var(--r) var(--r) calc(var(--w) * .006) calc(var(--w) * .006);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+/* front: black glass with a thin midnight rim, a camera dot, and a slightly deeper chin */
+.fdl-lid-front{padding:3.4% 2.3% 4.6%;background:#050507;box-shadow:inset 0 0 0 2px #3c4456,inset 0 0 0 3px #1d2029}
+.fdl-cam{position:absolute;top:1.3%;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1a1c24;box-shadow:inset 0 0 0 1px #2b2f3b}
+.fdl-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--w) * .006);background:#0b0b16}
+.fdl-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:50% calc(var(--d,0) * 100%)}
+.fdl-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 36%)}
+.fdl-lid-back{transform:translateZ(calc(var(--t) * -1)) rotateY(180deg);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);background:linear-gradient(160deg,#4a5368 0%,#3a4253 55%,#2e3442 100%)}
+/* the lid's thickness: thin copies of the lid's rounded shape stacked between the screen
+   and the back (--k 1..7 of 8 steps through --t). Seen from any angle they read as one
+   solid slab whose rounded corners match the screen's exactly, so nothing pokes out as
+   the lid opens. */
+.fdl-lid-s{position:absolute;inset:0;border-radius:var(--r) var(--r) calc(var(--w) * .006) calc(var(--w) * .006);background:linear-gradient(180deg,#4b5469 0%,#3a4152 60%,#303644 100%);transform:translateZ(calc(var(--t) * var(--k) * -.125))}
+/* exactly shut, those layers are seen edge-on (as lines), so a solid strip stands in for
+   the top edge there, as wide as the lid, with softly rounded ends; it fades out within
+   the first few degrees of opening, while the layers still sit behind it */
+.fdl-lid-edge{position:absolute;left:0;right:0;bottom:100%;height:var(--t);transform-origin:50% 100%;transform:rotateX(90deg);border-radius:calc(var(--t) * .7);background:linear-gradient(0deg,#353c4c 0%,#4b5469 50%,#3a4152 100%);opacity:max(0,calc(1 - var(--c,0) * 10))}
+/* base front face, with the thumb scoop in the middle and two feet */
+.fdl-base{position:absolute;left:0;right:0;top:100%;height:calc(var(--w) * .026);transform:translateZ(var(--lh));border-radius:2px 2px calc(var(--w) * .014) calc(var(--w) * .014);background:linear-gradient(180deg,#68728a 0%,#4b5367 18%,#3a4152 60%,#2b303d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 calc(var(--w) * .02) calc(var(--w) * .04) calc(var(--w) * -.012) rgba(20,24,40,.45)}
+.fdl-notch{position:absolute;left:50%;top:0;width:18%;height:48%;transform:translateX(-50%);border-radius:0 0 calc(var(--w) * .012) calc(var(--w) * .012);background:linear-gradient(180deg,#2a303c,#3c4456);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.fdl-foot{position:absolute;top:100%;width:9%;height:calc(var(--w) * .006);border-radius:0 0 50% 50%;background:#2a2f3b}
+.fdl-foot.l{left:6%}
+.fdl-foot.r{right:6%}
+
+/* under the laptop, as wide as it: logo and title on the left, description and buttons on the right */
+.fdl-after{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px 40px;align-items:start;width:min(86vw,max(760px,min(980px,calc((100vh - 290px) * 1.42))));padding:0;margin:calc(56px - var(--gap,0px)) auto 0;text-align:left;position:relative}
+.fdl-after .fd-brand{margin-bottom:18px}
+.fdl-after .fd-h3{font-size:clamp(30px,3.2vw,44px)}
+.fdl-after .fd-desc{margin:0;max-width:none}
+.fdl-after .fd-cta{margin-top:22px}
+
+/* reduced motion: no pinning, the laptop simply sits open */
+.fdl-track.still{height:auto}
+.still .fdl-stage{position:static;height:auto;padding:96px 0 64px}
+.still .fdl-head,.still .fdl-mac{transform:none}
+
+@media(max-height:700px) and (min-width:861px){.fdl-stage{padding-top:80px}}
+@media(max-width:860px){#founder.fdl{padding:0 0 112px}.fdl-track{height:300vh}.fdl-stage{padding-top:88px;padding-bottom:40px}.fdl-mac{--w:84vw;margin-top:auto;margin-bottom:auto}.fdl-after{grid-template-columns:1fr;width:84vw;gap:16px}}
+
+/* Produx carousel (components/home/ProduxSection.tsx), lined up with the content column:
+   the studio banner leaves room for the first testimonial beside it; the cards are narrower and stretch to the
+   banner's height, so they read as tall, vertical cards: tag, quote, then who said it. */
+.px-track{--tw:clamp(300px,30vw,380px);margin-top:64px;padding-top:8px;scroll-padding-inline:calc(50vw - var(--cw) / 2)}
+.px-track>*{scroll-snap-align:start}
+/* fade, don't shrink, the slides outside the column: shrinking would shift the edge the snap lines up */
+.px-track>.off{transform:none}
+.px-track>.px-photo{flex:0 0 calc(var(--cw) - var(--tw) - 24px);margin:0;display:flex;align-items:center;background:#0b0913}
+.px-track>.px-photo>.pxb{width:100%}
+/* the banner's frame stretches to the cards' height in the banner's own dark tone, with the banner centred in it */
+.px-track>.tq-card{flex:0 0 var(--tw);padding:26px 28px 26px;gap:20px;border-radius:24px}
+/* B2B / B2C sits inside the card as a soft tag, above the quote; no line along the top edge */
+.px-track>.tq-card::before{display:none}
+.px-track .tq-kind{position:static;align-self:flex-start;height:26px;padding:0 12px;background:var(--kbg);color:var(--k);box-shadow:none;font-size:11.5px}
+#produx .px-track>.tq-card{background:#f6f6f8}
+.px-track>.tq-card blockquote{font-size:clamp(17px,1.4vw,20px);line-height:1.45;letter-spacing:-.012em}
+.px-track>.tq-card figcaption{padding-top:18px;border-top:1px solid rgba(0,0,0,.07)}
+#produx .px-points{margin-top:88px}
+@media(max-width:860px){.px-track{--tw:72vw;margin-top:44px}.px-track>.px-photo{flex-basis:var(--cw);align-self:center}#produx .px-points{margin-top:56px}.px-track>.tq-card{padding:30px 22px 22px}.px-track>.tq-card blockquote{font-size:17px}}
+/* testimonial top row: B2B/B2C tag on the left, a small white "Play" pill button on the right */
+.tq-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
+.tq-play{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 10px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(20,20,40,.08);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:color .2s,box-shadow .2s,transform .2s}
+.tq-play svg{width:11px;height:11px}
+.tq-play:hover{color:var(--k,var(--ink));box-shadow:0 2px 8px rgba(20,20,40,.12);transform:translateY(-1px)}
+.tq-play:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* hero: a quiet "Resume" download link in the top-right corner, level with the nav pill,
+   lined up with the right edge of the content column */
+.hi-resume{position:absolute;z-index:2;top:20px;right:max(24px,calc((100% - var(--maxw)) / 2 + 24px));height:46px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;color:#6e6e76;text-decoration:none;transition:color .2s}
+.hi-resume svg{width:14px;height:14px;transition:transform .2s}
+.hi-resume:hover{color:var(--ink)}
+.hi-resume:hover svg{transform:translateY(1.5px)}
+.hi-resume:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+@media(max-width:860px){.hi-resume{top:14px;right:20px;height:36px}}

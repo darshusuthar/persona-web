@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
+import { Inter, Poppins } from 'next/font/google';
 import RouteTransition from '@/components/RouteTransition';
 
 const poppins = Poppins({
@@ -9,6 +9,14 @@ const poppins = Poppins({
   style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-poppins',
+});
+
+// Inter for the home hero's "I am Darshan Suthar" line (and the loading screen's name)
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  display: 'swap',
+  variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
@@ -44,7 +52,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={poppins.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={`${poppins.variable} ${inter.variable}`} data-scroll-behavior="smooth">
       <body>
         <RouteTransition />
         {children}

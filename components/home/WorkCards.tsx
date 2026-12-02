@@ -1,14 +1,19 @@
 import { BRANDS, BrandLogo } from '@/lib/brands';
 import { OVERVIEW, CARD_ORDER } from '@/lib/caseOverview';
+import WorkCarousel from './WorkCarousel';
 
 type Row = { slug: string; cover_url: string | null };
 
 // Feedback cards: a real screenshot, the logo in colour, the sector, an impact-story
 // title with the result underneath, and a footer with my role and "Read more".
+// The cards sit in a sideways carousel (WorkCarousel.tsx), which also draws the title row.
 export default function WorkCards({ rows }: { rows: Row[] }) {
   const cover = Object.fromEntries(rows.map((r) => [r.slug, r.cover_url]));
   return (
-    <div className="wk-grid">
+    <WorkCarousel
+      title={<h2 className="px-h2 wk-title-h">Shipped work</h2>}
+      sub={<p className="px-sub">A few products from fintech, commerce and SaaS, and the difference they made.</p>}
+    >
       {CARD_ORDER.map((slug) => {
         const o = OVERVIEW[slug];
         const src = o.cover ?? cover[slug];
@@ -47,6 +52,6 @@ export default function WorkCards({ rows }: { rows: Row[] }) {
           </a>
         );
       })}
-    </div>
+    </WorkCarousel>
   );
 }

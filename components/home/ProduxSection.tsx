@@ -1,7 +1,9 @@
 import ProduxBanner from './ProduxBanner';
+import WorkCarousel from './WorkCarousel';
 
-// Feedback: Produx was undersold. How we worked, and the team and what it took on,
-// shown as two balanced columns split by a hairline.
+// Produx: the title row (with arrows), then one sideways carousel, as in Shipped work:
+// the studio banner first, then the testimonial cards, narrower and as tall as the
+// banner. The banner leaves room for the first testimonial beside it in the column. Below it, how we worked, as two columns split by a hairline.
 
 const POINTS = [
   {
@@ -18,15 +20,24 @@ export default function ProduxSection({ testimonials }: { testimonials?: React.R
   return (
     <section className="px" id="produx" data-nav="light">
       <div className="wrap">
-        <h2 className="px-h2 px-title">Ran a design studio for 5 years.</h2>
-        <p className="px-sub">
-          Founded Produx for mid-stage startups, grew a team of 8 designers and owned every client relationship,
-          keeping design a step ahead of engineering and clients coming back.
-        </p>
-
-        <figure className="px-photo">
-          <ProduxBanner />
-        </figure>
+        <WorkCarousel
+          title={<h2 className="px-h2 px-title">Ran a design studio for 5 years.</h2>}
+          sub={
+            <p className="px-sub">
+              Founded Produx for mid-stage startups, grew a team of 8 designers and owned every client relationship,
+              keeping design a step ahead of engineering and clients coming back.
+            </p>
+          }
+          label="Produx and what its clients said"
+          item="slide"
+          trackClass="px-track"
+          align="start"
+        >
+          <figure className="px-photo">
+            <ProduxBanner />
+          </figure>
+          {testimonials}
+        </WorkCarousel>
 
         <div className="px-points">
           {POINTS.map((p, i) => (
@@ -36,9 +47,6 @@ export default function ProduxSection({ testimonials }: { testimonials?: React.R
             </div>
           ))}
         </div>
-
-        {testimonials}
-
       </div>
     </section>
   );

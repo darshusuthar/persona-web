@@ -28,11 +28,9 @@ export default async function Home() {
 
       <HeroIntro />
 
-      {/* CASE STUDIES (cards only) */}
+      {/* CASE STUDIES: title row with arrows, then a sideways carousel of cards */}
       <section className="wk" id="work" data-nav="light">
         <div className="wrap">
-          <h2 className="px-h2 wk-title-h">Shipped work</h2>
-          <p className="px-sub">A few products from fintech, commerce and SaaS, and the difference they made.</p>
           <WorkCards rows={cases ?? []} />
         </div>
       </section>
