@@ -20,7 +20,7 @@ type T = {
 const PEOPLE: Record<string, { name?: string; role: string; quote: string }> = {
   'Girish Phansalkar': {
     role: 'Co-founder',
-    quote: 'It never felt like we were working with an extended team. It felt like we were working with our own team members.',
+    quote: 'We were already demoing the product, but this new version changed how those demos land. Customers get it faster, and our confidence and conversions are both higher.',
   },
   'Arun Amudhan': {
     role: 'Founder',

@@ -37,6 +37,7 @@ export default function FounderSection() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       track.classList.add('still');
       ['--a', '--b', '--c', '--d'].forEach((k) => track.style.setProperty(k, '1'));
+      track.parentElement?.style.setProperty('--k', '1');
       return;
     }
     // The stage is a full screen tall; measure the empty space under the open laptop
@@ -56,6 +57,9 @@ export default function FounderSection() {
       const vh = window.innerHeight;
       const enter = clamp(1 - r.top / vh); // 0 as the track's top reaches the bottom of the screen, 1 at the top
       const t = clamp(-r.top / Math.max(1, r.height - vh)); // progress while the stage is pinned
+      // as the section scrolls in, the page turns from white to black and the title
+      // from black to white (--k, on the whole section, so the pitch below stays dark)
+      track.parentElement?.style.setProperty('--k', ease(clamp((enter - 0.3) / 0.45)).toFixed(4));
       // the title and the closed laptop arrive together, as the section scrolls in
       track.style.setProperty('--a', clamp((enter - 0.3) / 0.45).toFixed(4));
       track.style.setProperty('--b', ease(clamp((enter - 0.3) / 0.6)).toFixed(4));

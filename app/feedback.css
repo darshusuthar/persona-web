@@ -430,6 +430,16 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 .fdl-after .fd-desc{margin:0;max-width:none}
 .fdl-after .fd-desc b{color:var(--ink);font-weight:600}
 .fdl-after .fd-cta{margin-top:22px}
+/* the teem.fit section turns dark as it scrolls in: --k goes 0 → 1 (set in FounderSection),
+   the page fades from white to black and the text from black to white; it stays dark to its end */
+#founder.fdl{--k:0;--fk:color-mix(in srgb,#fff calc(var(--k) * 100%),var(--ink));--fm:color-mix(in srgb,rgba(255,255,255,.66) calc(var(--k) * 100%),var(--muted));background:rgb(8 8 10 / var(--k));color:var(--fk)}
+#founder.fdl .fd-h2,#founder.fdl .fd-h3,#founder.fdl .fdl-after .fd-desc b{color:var(--fk)}
+#founder.fdl .fd-sub,#founder.fdl .fd-desc{color:var(--fm)}
+#founder.fdl .fd-logo{filter:brightness(var(--k))}
+#founder.fdl .fd-btn.pri{background:var(--fk);color:color-mix(in srgb,var(--ink) calc(var(--k) * 100%),#fff)}
+#founder.fdl .fd-btn.pri:hover{box-shadow:0 10px 24px rgba(255,255,255,.12)}
+#founder.fdl .fd-btn.ghost{background:transparent;color:var(--fk);border-color:color-mix(in srgb,rgba(255,255,255,.28) calc(var(--k) * 100%),rgba(0,0,0,.14))}
+#founder.fdl .fd-btn.ghost:hover{border-color:rgba(255,255,255,.6)}
 
 /* reduced motion: no pinning, the laptop simply sits open */
 .fdl-track.still{height:auto}

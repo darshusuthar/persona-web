@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import MdImage from '@/components/MdImage';
 import CaseStudyBlocks, { Banner, sectionNav } from '@/components/CaseStudyBlocks';
 import CaseStudyEnhancer from '@/components/CaseStudyEnhancer';
+import CaseTrailer from '@/components/trailer/CaseTrailer';
 import type { Block, GalleryBlock } from '@/lib/blocks';
 import { OVERVIEW, COPY_FIXES } from '@/lib/caseOverview';
 import '@/app/work/case-study.css';
@@ -38,6 +39,8 @@ export default function CaseStudyView({ c: raw }: { c: Record<string, any> }) {
           {c.eyebrow ? <p className="cs-eyebrow">{c.eyebrow}</p> : null}
           <h1>{c.title}</h1>
           {c.lead ? <p className="lead">{c.lead}</p> : null}
+          {/* "Watch the story" trailer, only for case studies that have one */}
+          <CaseTrailer slug={c.slug} />
           <div className="cs-meta">
             {c.year ? <div className="m"><b>Date</b><span>{c.year}</span></div> : null}
             {o?.role || c.role ? <div className="m"><b>Role</b><span>{o?.role || c.role}</span></div> : null}
