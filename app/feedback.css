@@ -428,6 +428,7 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 .fdl-after .fd-brand{margin-bottom:18px}
 .fdl-after .fd-h3{font-size:clamp(30px,3.2vw,44px)}
 .fdl-after .fd-desc{margin:0;max-width:none}
+.fdl-after .fd-desc b{color:var(--ink);font-weight:600}
 .fdl-after .fd-cta{margin-top:22px}
 
 /* reduced motion: no pinning, the laptop simply sits open */

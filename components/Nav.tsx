@@ -37,10 +37,10 @@ const IWork = () => (
 // Feedback: "Case studies" up front for recruiters, "Library" renamed, Thoughts last.
 const items = [
   { href: '/', label: 'Home', Icon: IHome },
-  { href: '/#work', label: 'Case studies', Icon: IWork },
+  { href: '/#work', label: 'Work', Icon: IWork },
   { href: '/podcast', label: "Darshan's Diary", Icon: IPodcast, lead: true },
   { href: '/about', label: 'About', Icon: IAbout },
-  // Thoughts is hidden for now: { href: '/thoughts', label: 'Thoughts', Icon: IThoughts },
+  { href: '/thoughts', label: 'Thoughts', Icon: IThoughts },
 ];
 
 export default function Nav({ back = false }: { back?: boolean }) {
@@ -58,7 +58,7 @@ export default function Nav({ back = false }: { back?: boolean }) {
       ? '/#work'
       : '/';
   const backLabel =
-    backHref === '/thoughts' ? 'Back to Thoughts' : backHref === '/#work' ? 'Back to Case studies' : 'Back to home';
+    backHref === '/thoughts' ? 'Back to Thoughts' : backHref === '/#work' ? 'Back to Work' : 'Back to home';
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {

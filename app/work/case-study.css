@@ -102,9 +102,9 @@ html:has(.csb){scroll-behavior:smooth;scroll-padding-top:90px}
 .csb-pillnav a.on{background:var(--ink);color:#fff}
 @media(min-width:861px){body.csb-secnav .ap-nav{transform:translateY(-160%)}}
 
-.csb-lb{position:fixed;inset:0;background:rgba(20,20,22,.94);z-index:100;overflow:auto;cursor:zoom-out}
-.csb-lb img{display:block;margin:40px auto;max-width:none}
-.csb-lb img.fit{max-width:94vw;max-height:calc(100vh - 80px)}
+.csb-lb{position:fixed;inset:0;background:rgba(20,20,22,.94);z-index:100;overflow:hidden;cursor:zoom-out;display:flex;align-items:center;justify-content:center;padding:56px 3vw 64px;box-sizing:border-box}
+/* the whole image always fits on screen, whatever its size (boards included) */
+.csb-lb img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px}
 .csb-lb .x{position:fixed;top:16px;right:22px;color:#fff;font:400 32px/1 var(--font-poppins),sans-serif;background:none;border:0;cursor:pointer}
 .csb-lb .cap{position:fixed;left:0;right:0;bottom:0;color:#ddd;font-size:14px;text-align:center;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 .csb-lb .tip{position:fixed;top:20px;left:24px;color:#aaa;font-size:13px}

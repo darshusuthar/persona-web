@@ -137,8 +137,8 @@ export default function FounderSection() {
         </div>
         <div className="fdl-pitch">
           <p className="fd-desc">
-            India&apos;s biggest home for pre-assessed designers. Teams hire from a ranked shortlist of proven talent,
-            so no one repeats the work.
+            India&apos;s biggest home for pre-assessed designers: <b>1,000+ designers</b>, <b>20+ clients</b>, one ranked
+            shortlist, so no one repeats the work.
           </p>
           <div className="fd-cta">
             <a className="fd-btn pri" href="/teem-fit">

@@ -295,10 +295,8 @@ footer.foot-connect-sec{border-top:none}
 /* accordion: numbered rows; the open one lifts into a white card with a gradient edge */
 .sm-acc{display:flex;flex-direction:column;gap:12px}
 .sm-acc-item{position:relative;background:#f6f6f9;border:1px solid transparent;border-radius:18px;transition:background .35s ease,box-shadow .35s ease,border-color .35s ease}
-.sm-acc-item::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#a79bf0,#d59bd0,#eaa58c);opacity:0;transform:scaleY(.4);transition:opacity .35s ease,transform .45s cubic-bezier(.32,.72,0,1)}
 .sm-acc-item:hover{background:#f1f1f6}
 .sm-acc-item.open{background:#fff;border-color:rgba(20,20,40,.07);box-shadow:0 18px 40px -22px rgba(40,30,90,.35)}
-.sm-acc-item.open::before{opacity:1;transform:none}
 .sm-acc-head{width:100%;display:flex;align-items:center;gap:16px;background:none;border:0;cursor:pointer;font:inherit;text-align:left;padding:20px 22px;color:var(--ink)}
 .sm-acc-head:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:18px}
 .sm-acc-num{flex:0 0 auto;font-size:13px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#a3a3ad;transition:color .3s}
@@ -978,8 +976,8 @@ footer.foot-connect-sec{border-top:none}
 /* ---- thoughts: horizontal row cards (title left, image right) ---- */
 .th-page{background:var(--cream)}
 .th-list{display:flex;flex-direction:column;gap:26px;margin-top:34px}
-.th-row{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;background:#F4F4F6;border-radius:28px;overflow:hidden;text-decoration:none;min-height:300px;transition:transform .3s ease,box-shadow .3s ease}
-.th-row:hover{transform:translateY(-4px);box-shadow:0 30px 70px rgba(0,0,0,.10)}
+.th-row{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;background:#F4F4F6;border-radius:28px;overflow:hidden;text-decoration:none;min-height:300px;transition:transform .3s ease,box-shadow .3s ease,background-color .3s ease}
+.th-row:hover{background:#fff;transform:translateY(-4px);box-shadow:0 30px 70px rgba(0,0,0,.10)}
 .th-row-body{padding:52px 56px;display:flex;flex-direction:column;justify-content:center}
 .th-row-title{font-size:clamp(24px,2.7vw,38px);line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:14px 0 0;color:var(--ink);max-width:20ch}
 .th-row-meta{margin-top:18px;font-size:14px;color:var(--muted)}

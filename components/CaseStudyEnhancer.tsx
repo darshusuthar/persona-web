@@ -23,7 +23,7 @@ export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('nav') === 'pill') setStyle('pill');
   }, []);
-  const [zoom, setZoom] = useState<{ src: string; cap: string; board: boolean } | null>(null);
+  const [zoom, setZoom] = useState<{ src: string; cap: string } | null>(null);
 
   // Reveal on scroll. Content stays visible if JS never runs.
   useEffect(() => {
@@ -131,7 +131,7 @@ export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
       if (!img || img.closest('.csb-banner')) return;
       const fig = img.closest('figure');
       const cap = fig?.querySelector('figcaption')?.textContent || img.alt || '';
-      setZoom({ src: img.currentSrc || img.src, cap, board: !!img.closest('.csb-board') });
+      setZoom({ src: img.currentSrc || img.src, cap });
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
@@ -214,7 +214,7 @@ export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
           </button>
           <div className="tip">Click anywhere to close · Esc</div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={zoom.src} alt="" className={zoom.board ? '' : 'fit'} />
+          <img src={zoom.src} alt="" />
           {zoom.cap ? <div className="cap">{zoom.cap}</div> : null}
         </div>
       ) : null}
