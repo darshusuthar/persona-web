@@ -163,8 +163,10 @@ export function Caps({
 
 export type Finding = { heard: string; did: string };
 
-// One finding at a time: what we heard in testing, then what we changed because of
-// it. Goes right after the directions, since testing ran alongside every round.
+// One finding at a time, as cause and effect: what we heard in testing on the left,
+// then a line draws across to what we changed because of it on the right (stacked,
+// top to bottom, on tall screens). Goes right after the directions, since testing
+// ran alongside every round.
 export function findingsScene(items: Finding[]): Scene {
   const tl = timeline(0.4 + rt('Tested with users at every round. What testing changed.') - 1.2);
   const t = items.map((f) => {
@@ -191,16 +193,46 @@ export function findingsScene(items: Finding[]): Scene {
         {items.map((f, i) => {
           const last = i === items.length - 1;
           return (
-            <div key={i} className="tr-find" style={vars({ '--d': `${t[i].at}s`, '--e': last ? '9999s' : `${t[i + 1].at - 0.45}s` })}>
-              <div className="tr-find-card">
-                <div className="tr-find-row heard">
-                  <i>What we heard</i>
+            <div
+              key={i}
+              className="tr-find"
+              style={vars({ '--d': `${t[i].at}s`, '--e': last ? '9999s' : `${t[i + 1].at - 0.45}s`, '--f': `${t[i].did}s` })}
+            >
+              <div className="tr-find-pair">
+                <div className="tr-find-card heard">
+                  <span className="tr-find-lab">
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v6.5A1.5 1.5 0 0 1 16 14H9l-4 3v-3H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z" />
+                    </svg>
+                    What we heard
+                  </span>
                   <b>{f.heard}</b>
                 </div>
-                <A d={t[i].did} k="up" className="tr-find-row did">
-                  <i>What we changed</i>
-                  <b>{f.did}</b>
-                </A>
+                <div className="tr-find-link" aria-hidden="true">
+                  <span className="tr-find-line" />
+                  <span className="tr-find-arrow">
+                    <svg viewBox="0 0 20 20">
+                      <path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" />
+                    </svg>
+                  </span>
+                </div>
+                {/* the change's place is held from the start, so the pair never looks half empty */}
+                <div className="tr-find-slot">
+                  <span className="tr-find-wait" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <div className="tr-find-card did">
+                    <span className="tr-find-lab">
+                      <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                      </svg>
+                      What we changed
+                    </span>
+                    <b>{f.did}</b>
+                  </div>
+                </div>
               </div>
             </div>
           );

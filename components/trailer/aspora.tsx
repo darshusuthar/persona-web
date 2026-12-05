@@ -185,8 +185,8 @@ const FINDINGS: Finding[] = [
 // a phone on the left, its name and caption on the right (stacked on tall screens)
 function panelGeo(tall: boolean) {
   return tall
-    ? { phone: { x: 230, y: 420, w: 260 }, head: { left: 40, top: 222 }, cap: { x: 40, y: 1110, w: 640 } }
-    : { phone: { x: 190, y: 104, w: 256 }, head: { left: 530, top: 190 }, cap: { x: 530, y: 430, w: 640 } };
+    ? { phone: { x: 230, y: 420, w: 260 }, head: { left: 40, right: 40, top: 222 }, cap: { x: 40, y: 1110, w: 640 } }
+    : { phone: { x: 190, y: 104, w: 256 }, head: { left: 530, right: 110, top: 190 }, cap: { x: 530, y: 430, w: 640 } };
 }
 
 /* ---------- 8 · the calls that shaped it ---------- */
