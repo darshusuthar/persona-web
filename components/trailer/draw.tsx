@@ -1,4 +1,4 @@
-import { A, vars } from './types';
+import { A, vars, type Scene } from './types';
 
 // Timing and drawing helpers for trailer scenes.
 
@@ -157,4 +157,60 @@ export function Caps({
       ))}
     </div>
   );
+}
+
+/* ---------- what testing changed (a scene both stories share) ---------- */
+
+export type Finding = { heard: string; did: string };
+
+// One finding at a time: what we heard in testing, then what we changed because of
+// it. Goes right after the directions, since testing ran alongside every round.
+export function findingsScene(items: Finding[]): Scene {
+  const tl = timeline(0.4 + rt('Tested with users at every round. What testing changed.') - 1.2);
+  const t = items.map((f) => {
+    const at = tl.read(f.heard);
+    const did = tl.read(f.did, 0.8);
+    return { at, did };
+  });
+  const dur = tl.t + 0.3;
+  return {
+    id: 'testing',
+    label: 'What testing changed',
+    dur,
+    say: `We tested with users at every round. ${items.map((f) => `We heard: ${f.heard} So we changed: ${f.did}`).join(' ')}`,
+    render: () => (
+      <>
+        <div className="tr-head">
+          <A d={0.2} k="fade" className="tr-eyebrow">
+            Tested with users at every round
+          </A>
+          <A d={0.4} as="h2" className="tr-h tr-hs">
+            What testing <span className="tr-grad">changed.</span>
+          </A>
+        </div>
+        {items.map((f, i) => {
+          const last = i === items.length - 1;
+          return (
+            <div key={i} className="tr-find" style={vars({ '--d': `${t[i].at}s`, '--e': last ? '9999s' : `${t[i + 1].at - 0.45}s` })}>
+              <div className="tr-find-card">
+                <div className="tr-find-row heard">
+                  <i>What we heard</i>
+                  <b>{f.heard}</b>
+                </div>
+                <A d={t[i].did} k="up" className="tr-find-row did">
+                  <i>What we changed</i>
+                  <b>{f.did}</b>
+                </A>
+              </div>
+            </div>
+          );
+        })}
+        <div className="tr-dots">
+          {items.map((_, i) => (
+            <i key={i} style={vars({ '--d': `${t[i].at}s` })} />
+          ))}
+        </div>
+      </>
+    ),
+  };
 }

@@ -1,6 +1,6 @@
 import { img } from '@/lib/media';
 import { A, vars, type Trailer } from './types';
-import { Caps, Spotlight, rt, timeline, type SpotDef } from './draw';
+import { Caps, Spotlight, findingsScene, rt, timeline, type Finding, type SpotDef } from './draw';
 
 // The ImpactCraft trailer: the whole case study, start to finish. One idea at a
 // time, drawn with lines and motion, and every beat held for as long as it takes to
@@ -256,6 +256,24 @@ const DIR_T = (() => {
   });
 })();
 const DIR_END = DIR_T[DIR_T.length - 1].end;
+
+/* ---------- 9b · what testing changed ---------- */
+
+const FINDINGS: Finding[] = [
+  {
+    heard: 'With no value, no action and no role, every insight looked equally important.',
+    did: 'Every card now leads with its action and shows the value at stake.',
+  },
+  {
+    heard: 'The monitor pulled the numbers together, but every type of signal still mixed into one stream.',
+    did: 'Each signal is now typed: at risk, pattern, renewal or expansion.',
+  },
+  { heard: 'Scanning categories beat scanning rows.', did: 'Segments and patterns became filters every role can use.' },
+  {
+    heard: 'The integrations, tracking and BRD drafting the team relied on already worked well.',
+    did: 'We left them alone, and moved reporting-style depth into its own tabs.',
+  },
+];
 
 /* ---------- 10 · combining what worked ---------- */
 
@@ -649,7 +667,6 @@ export const IMPACTCRAFT: Trailer = {
             return (
               <div key={dir.n} className="tr-panel" style={vars({ '--d': `${t.start}s`, '--e': lastOne ? '9999s' : `${t.end - 0.5}s` })}>
                 <A d={t.start + 0.1} k={tall ? 'up' : 'left'} className="tr-dir-head">
-                  <i>Direction {i + 1} of 3</i>
                   <b>{dir.n}</b>
                 </A>
                 <Spotlight
@@ -686,6 +703,7 @@ export const IMPACTCRAFT: Trailer = {
         </>
       ),
     },
+    findingsScene(FINDINGS),
     {
       id: 'combine',
       label: 'Combining what worked',

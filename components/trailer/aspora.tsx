@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { img } from '@/lib/media';
 import { A, vars, type Trailer } from './types';
-import { Caps, Spotlight, rt, timeline, type SpotDef } from './draw';
+import { Caps, Spotlight, findingsScene, rt, timeline, type Finding, type SpotDef } from './draw';
 
 // The Aspora Gold SIP trailer: the case study start to finish, told the same way as
 // the ImpactCraft one (one idea at a time, every beat held for as long as it takes to
@@ -98,9 +98,9 @@ const STAT_T = (() => {
 /* ---------- 4 · the old buy ---------- */
 
 const OLD = [
-  { n: '1 · Buy', src: SHOT.oldBuy },
-  { n: '2 · Review & pay', src: SHOT.oldReview },
-  { n: '3 · Certificate', src: SHOT.oldCert },
+  { n: 'Buy', src: SHOT.oldBuy },
+  { n: 'Review & pay', src: SHOT.oldReview },
+  { n: 'Certificate', src: SHOT.oldCert },
 ];
 const OLD_CAPS = ['Simple and careful. Users loved the certificate at the end.', 'But nothing in it brought you back.'];
 const OLD_T = (() => {
@@ -160,6 +160,27 @@ const DIR_T = (() => {
   });
 })();
 const DIR_END = DIR_T[DIR_T.length - 1].end;
+
+/* ---------- 7b · what testing changed (the purple research notes) ---------- */
+
+const FINDINGS: Finding[] = [
+  {
+    heard: '“I have this goal, I have that goal, and because of that I want to start the SIP.”',
+    did: 'We kept the future number, but as a plan people can read, not a promise.',
+  },
+  {
+    heard: 'Education and nudges at every step didn’t make buying any better.',
+    did: 'Most nudges came out of the buy journey. Only the ones for lapsed savers stayed.',
+  },
+  {
+    heard: 'Two numbers on one screen confused people. They needed to know what leaves their bank, and when.',
+    did: 'The instalment became the hero, and the projection moved into a tap-to-open breakdown.',
+  },
+  {
+    heard: 'A heavy “are you sure?” sheet, just for tapping back, frustrated people.',
+    did: 'Leaving the buy page now offers one light thing: a price alert, once per session.',
+  },
+];
 
 // a phone on the left, its name and caption on the right (stacked on tall screens)
 function panelGeo(tall: boolean) {
@@ -507,7 +528,6 @@ export const ASPORA_GOLD: Trailer = {
                     <Phone src={dir.src} w={g.phone.w} />
                   </A>
                   <A d={t.start + 0.1} k={tall ? 'up' : 'left'} className="tr-dir-head" style={g.head}>
-                    <i>Direction {i + 1} of 6</i>
                     <b>{dir.n}</b>
                   </A>
                   <Caps
@@ -523,6 +543,7 @@ export const ASPORA_GOLD: Trailer = {
         );
       },
     },
+    findingsScene(FINDINGS),
     {
       id: 'calls',
       label: 'The calls',
@@ -543,7 +564,6 @@ export const ASPORA_GOLD: Trailer = {
               return (
                 <div key={c.title} className="tr-panel" style={vars({ '--d': `${t.start}s`, '--e': lastOne ? '9999s' : `${t.end - 0.5}s` })}>
                   <A d={t.start + 0.1} k={tall ? 'up' : 'left'} className="tr-dir-head" style={g.head}>
-                    <i>The call · {i + 1} of 3</i>
                     <b>{c.title}</b>
                   </A>
                   <Spotlight
@@ -629,7 +649,7 @@ export const ASPORA_GOLD: Trailer = {
               </A>
             </A>
             <A d={EXIT_T.c3 - 0.3} k="pop" className="tr-moment" style={{ ...g.b, width: g.w }}>
-              <Phone src={SHOT.exitNew} w={g.w} cls="hero" />
+              <Phone src={SHOT.exitNew} w={g.w} cls="tr-phone-hero" />
               <b>The final nudge</b>
             </A>
             <Caps
@@ -690,7 +710,6 @@ export const ASPORA_GOLD: Trailer = {
           </A>
           <A d={2.4} className="tr-by">
             <b>What I took away</b>
-            <span>Darshan Suthar, Lead Designer</span>
           </A>
         </>
       ),
