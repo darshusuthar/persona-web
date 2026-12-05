@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { BRANDS, BrandLogo } from '@/lib/brands';
 import { OVERVIEW, CARD_ORDER } from '@/lib/caseOverview';
 import WorkCarousel from './WorkCarousel';
@@ -18,7 +19,7 @@ export default function WorkCards({ rows }: { rows: Row[] }) {
         const o = OVERVIEW[slug];
         const src = o.cover ?? cover[slug];
         return (
-          <a className="wk-card" href={`/work/${slug}`} key={slug}>
+          <Link className="wk-card" href={`/work/${slug}`} key={slug}>
             <span
               className={`wk-shot${o.shot ? ' fit' : ''}${o.shot?.multiply ? ' mul' : ''}`}
               style={o.shot ? ({ background: o.shot.bg, padding: o.shot.pad } as React.CSSProperties) : undefined}
@@ -49,7 +50,7 @@ export default function WorkCards({ rows }: { rows: Row[] }) {
                 </span>
               </span>
             </span>
-          </a>
+          </Link>
         );
       })}
     </WorkCarousel>
