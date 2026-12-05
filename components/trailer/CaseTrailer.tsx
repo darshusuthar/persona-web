@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import type { Trailer } from './types';
 import { IMPACTCRAFT } from './impactcraft';
+import { ASPORA_GOLD } from './aspora';
 import '@/app/trailer.css';
 
 // "Watch the story": a button under a case study's subtitle that opens a short,
@@ -10,7 +11,7 @@ import '@/app/trailer.css';
 // play / pause, previous / next and a progress bar you can tap to jump to a scene.
 // Keys: Space pauses, ← → change scene, Esc closes.
 
-const TRAILERS: Record<string, Trailer> = { impactcraft: IMPACTCRAFT };
+const TRAILERS: Record<string, Trailer> = { impactcraft: IMPACTCRAFT, 'gold-sip': ASPORA_GOLD };
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const FADE_OUT = 0.6; // seconds a scene spends fading out before the next one
@@ -40,7 +41,7 @@ export default function CaseTrailer({ slug }: { slug: string }) {
         <button
           ref={btn}
           type="button"
-          className="tr-cta"
+          className={`tr-cta${t.theme ? ` tr-${t.theme}` : ''}`}
           onPointerEnter={() => preload(t)}
           onFocus={() => preload(t)}
           onClick={() => {
@@ -176,7 +177,7 @@ function Player({ t, onClose }: { t: Trailer; onClose: () => void }) {
   const toggle = () => (done ? replay() : setPlaying((p) => !p));
 
   return (
-    <div className="tr-root" role="dialog" aria-modal="true" aria-label="Case study trailer" onClick={onClose}>
+    <div className={`tr-root${t.theme ? ` tr-${t.theme}` : ''}`} role="dialog" aria-modal="true" aria-label="Case study trailer" onClick={onClose}>
       <button ref={closeBtn} type="button" className="tr-x" aria-label="Close trailer" onClick={onClose}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" />

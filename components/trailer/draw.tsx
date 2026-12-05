@@ -50,6 +50,7 @@ type SpotlightProps = {
   cap: { x: number; y: number; w: number }; // where captions sit (y is their middle)
   counter?: boolean; // show "1 / 5" over each caption
   pan?: { at: number; by: number; dur: number }; // afterwards, scroll the image down `by` image px
+  frame?: string; // extra class on the frame, e.g. a phone outline
 };
 
 // A real screenshot in a frame. For each part in turn: a soft tap lands on it, the
@@ -80,7 +81,7 @@ export function Spotlight(p: SpotlightProps) {
   return (
     <>
       <style>{`@keyframes ${name}{${kf}}`}</style>
-      <A d={p.enter} k="pop" className="tr-ann-frame" style={{ left: p.x, top: p.y, width: p.w, height: h }}>
+      <A d={p.enter} k="pop" className={`tr-ann-frame${p.frame ? ` ${p.frame}` : ''}`} style={{ left: p.x, top: p.y, width: p.w, height: h }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={p.src}

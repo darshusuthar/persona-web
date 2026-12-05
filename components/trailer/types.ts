@@ -20,7 +20,8 @@ export type Scene = {
   render: (c: Ctx) => ReactNode;
 };
 
-export type Trailer = { cta: string; scenes: Scene[]; preload?: string[] }; // preload: images to fetch as soon as it opens
+// preload: images to fetch as soon as it opens; theme: a colour set in app/trailer.css (purple by default)
+export type Trailer = { cta: string; scenes: Scene[]; preload?: string[]; theme?: 'gold' };
 
 type AProps = {
   d?: number; // delay in seconds
