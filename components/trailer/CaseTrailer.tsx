@@ -4,6 +4,8 @@ import { createPortal } from 'react-dom';
 import type { Trailer } from './types';
 import { IMPACTCRAFT } from './impactcraft';
 import { ASPORA_GOLD } from './aspora';
+import { SENSIBULL } from './sensibull';
+import { MEESHO } from './meesho';
 import '@/app/trailer.css';
 
 // "Watch the story": a button under a case study's subtitle that opens a short,
@@ -11,7 +13,7 @@ import '@/app/trailer.css';
 // play / pause, previous / next and a progress bar you can tap to jump to a scene.
 // Keys: Space pauses, ← → change scene, Esc closes.
 
-const TRAILERS: Record<string, Trailer> = { impactcraft: IMPACTCRAFT, 'gold-sip': ASPORA_GOLD };
+const TRAILERS: Record<string, Trailer> = { impactcraft: IMPACTCRAFT, 'gold-sip': ASPORA_GOLD, builder: SENSIBULL, checkout: MEESHO };
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const FADE_OUT = 0.6; // seconds a scene spends fading out before the next one

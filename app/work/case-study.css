@@ -236,3 +236,9 @@ body.csb-rail-on .csb [id]{scroll-margin-top:96px}
 @keyframes rail-flip{0%{transform:rotate(-180deg);opacity:0}6%{opacity:var(--o)}46%{transform:rotate(0deg);opacity:var(--o)}54%,100%{transform:rotate(0deg);opacity:0}}
 @keyframes rail-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.csb-rail,.csb-rail.show li,.csb-rail li::after,.csb-rail .read,.csb-rail .read .pg{animation:none;transition:none}.csb-rail .read .t0{opacity:1;transform:rotate(-90deg)}}
+
+/* Header wash: a very mild tint of the product's colour at the top of the case study,
+   fading to white as it goes down. It belongs to the header, so it scrolls away with it. */
+.cs-hero.cs-tint{position:relative;isolation:isolate}
+.cs-hero.cs-tint::before{content:'';position:absolute;left:0;right:0;top:-66px;height:min(760px,95vh);z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 11%,#fff) 0%,color-mix(in srgb,var(--accent) 5%,#fff) 40%,#fff 100%)}

@@ -7,6 +7,7 @@ import CaseStudyEnhancer from '@/components/CaseStudyEnhancer';
 import CaseTrailer from '@/components/trailer/CaseTrailer';
 import type { Block, GalleryBlock } from '@/lib/blocks';
 import { OVERVIEW, COPY_FIXES } from '@/lib/caseOverview';
+import { BRANDS } from '@/lib/brands';
 import '@/app/work/case-study.css';
 import '@/app/feedback.css';
 
@@ -34,7 +35,11 @@ export default function CaseStudyView({ c: raw }: { c: Record<string, any> }) {
   return (
     <>
       <Nav back />
-      <header className="cs-hero">
+      {/* a very soft wash of the product's colour fades down from the top of the header, and scrolls away with it */}
+      <header
+        className={`cs-hero${o ? ' cs-tint' : ''}`}
+        style={o ? ({ ['--accent' as string]: BRANDS[o.brand]?.color } as React.CSSProperties) : undefined}
+      >
         <div className="wrap">
           {c.eyebrow ? <p className="cs-eyebrow">{c.eyebrow}</p> : null}
           <h1>{c.title}</h1>

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { A, vars, type Scene } from './types';
 
 // Timing and drawing helpers for trailer scenes.
@@ -31,7 +32,7 @@ export function timeline(start = 0) {
 
 /* ---------- a screenshot, explained one part at a time ---------- */
 
-type Box = [number, number, number, number]; // x, y, w, h
+export type Box = [number, number, number, number]; // x, y, w, h
 
 export type SpotDef = { box: Box; text: string; tag?: string };
 
@@ -167,8 +168,8 @@ export type Finding = { heard: string; did: string };
 // then a line draws across to what we changed because of it on the right (stacked,
 // top to bottom, on tall screens). Goes right after the directions, since testing
 // ran alongside every round.
-export function findingsScene(items: Finding[]): Scene {
-  const tl = timeline(0.4 + rt('Tested with users at every round. What testing changed.') - 1.2);
+export function findingsScene(items: Finding[], eyebrow = 'Tested with users at every round', label = 'What testing changed'): Scene {
+  const tl = timeline(0.4 + rt(`${eyebrow}. What testing changed.`) - 1.2);
   const t = items.map((f) => {
     const at = tl.read(f.heard);
     const did = tl.read(f.did, 0.8);
@@ -177,14 +178,14 @@ export function findingsScene(items: Finding[]): Scene {
   const dur = tl.t + 0.3;
   return {
     id: 'testing',
-    label: 'What testing changed',
+    label,
     dur,
-    say: `We tested with users at every round. ${items.map((f) => `We heard: ${f.heard} So we changed: ${f.did}`).join(' ')}`,
+    say: `${eyebrow}. ${items.map((f) => `We heard: ${f.heard} So we changed: ${f.did}`).join(' ')}`,
     render: () => (
       <>
         <div className="tr-head">
           <A d={0.2} k="fade" className="tr-eyebrow">
-            Tested with users at every round
+            {eyebrow}
           </A>
           <A d={0.4} as="h2" className="tr-h tr-hs">
             What testing <span className="tr-grad">changed.</span>
@@ -244,5 +245,159 @@ export function findingsScene(items: Finding[]): Scene {
         </div>
       </>
     ),
+  };
+}
+
+/* ---------- screenshots, one panel at a time (a scene several stories share) ---------- */
+
+export type ShotPanel = {
+  title: string; // shown beside the screenshot
+  src: string;
+  iw: number; // the image's natural width
+  crop: Box; // the part of the image shown, in image px
+  spots: SpotDef[];
+  phone?: boolean; // frame it like a phone
+};
+
+// Where a panel's screenshot sits: as big as fits its area, centred in it, with its
+// title and captions to the right (below, on tall screens). Landscape screenshots get
+// a wider area and a narrower column of text.
+function panelLayout(crop: Box, tall: boolean) {
+  const wide = crop[3] / crop[2] < 0.75;
+  const area = tall
+    ? { x: 40, y: 360, w: 640, h: 600 }
+    : wide
+      ? { x: 70, y: 150, w: 720, h: 500 }
+      : { x: 90, y: 128, w: 520, h: 540 };
+  const ratio = crop[3] / crop[2];
+  const w = Math.min(area.w, area.h / ratio);
+  const h = w * ratio;
+  const textX = wide ? 850 : 660;
+  return {
+    f: { x: area.x + (area.w - w) / 2, y: area.y + (area.h - h) / 2, w },
+    head: tall ? { left: 40, right: 40, top: 222 } : { left: textX, right: wide ? 70 : 110, top: 190 },
+    cap: tall ? { x: 40, y: 1080, w: 640 } : { x: textX, y: 440, w: wide ? 360 : 510 },
+  };
+}
+
+// Each panel in turn: its title arrives, then a spotlight walks through its parts.
+// `outro` is one last caption after the final panel (for a verdict or a warning).
+export function shotPanelsScene(o: {
+  id: string;
+  label: string;
+  eyebrow: string;
+  panels: ShotPanel[];
+  outro?: { text: string; cls?: string };
+}): Scene {
+  const tl = timeline(0.6);
+  const times = o.panels.map((p) => {
+    const start = tl.read(p.title, -0.4);
+    const spots = p.spots.map((s) => tl.read(s.text, 0.4));
+    const end = tl.step(0.4);
+    return { start, spots, end };
+  });
+  const outroAt = o.outro ? tl.read(o.outro.text, 0.8) : 0;
+  const last = o.panels.length - 1;
+  const panelEnd = (i: number) => (i === last && o.outro ? outroAt : times[i].end);
+  return {
+    id: o.id,
+    label: o.label,
+    dur: tl.t + 0.3,
+    say: `${o.eyebrow}. ${o.panels.map((p) => `${p.title} ${p.spots.map((s) => s.text).join(' ')}`).join(' ')}${o.outro ? ` ${o.outro.text}` : ''}`,
+    render: ({ tall }) => {
+      const outroCap = panelLayout(o.panels[last].crop, tall).cap;
+      return (
+        <>
+          <div className="tr-head">
+            <A d={0.1} k="fade" className="tr-eyebrow">
+              {o.eyebrow}
+            </A>
+          </div>
+          {o.panels.map((p, i) => {
+            const t = times[i];
+            const { f, head, cap } = panelLayout(p.crop, tall);
+            const lastOne = i === last;
+            return (
+              <div key={p.title} className="tr-panel" style={vars({ '--d': `${t.start}s`, '--e': lastOne ? '9999s' : `${t.end - 0.5}s` })}>
+                <A d={t.start + 0.1} k={tall ? 'up' : 'left'} className="tr-dir-head" style={head}>
+                  <b>{p.title}</b>
+                </A>
+                <Spotlight
+                  id={`${o.id}${i}${tall ? 't' : 'w'}`}
+                  src={p.src}
+                  iw={p.iw}
+                  crop={p.crop}
+                  x={f.x}
+                  y={f.y}
+                  w={f.w}
+                  enter={t.start + 0.3}
+                  spots={p.spots}
+                  times={t.spots}
+                  end={lastOne && o.outro ? outroAt - 0.1 : panelEnd(i)}
+                  cap={cap}
+                  frame={p.phone ? 'tr-phone-frame' : undefined}
+                />
+              </div>
+            );
+          })}
+          {o.outro ? (
+            <Caps x={outroCap.x} y={outroCap.y} w={outroCap.w} items={[{ at: outroAt, until: 9999, text: o.outro.text, cls: o.outro.cls }]} />
+          ) : null}
+        </>
+      );
+    },
+  };
+}
+
+/* ---------- who it's for: a card per kind of user (a scene several stories share) ---------- */
+
+export type UserCard = { name: string; label: string; text: string; cap: string };
+
+// Each card arrives with its caption, then a closing caption ties them together.
+export function usersScene(o: { eyebrow: string; title: ReactNode; titleText: string; cards: UserCard[]; outro: string }): Scene {
+  const tl = timeline(0.4 + rt(o.titleText) - 0.6);
+  const at = o.cards.map((c) => tl.read(`${c.cap} ${c.text}`, 0.4));
+  const end = tl.read(o.outro, 1);
+  return {
+    id: 'users',
+    label: 'The users',
+    dur: tl.t + 0.3,
+    say: `${o.titleText} ${o.cards.map((c) => `${c.cap} ${c.label}: ${c.text}`).join(' ')} ${o.outro}`,
+    render: ({ tall }) => {
+      const n = o.cards.length;
+      const w = tall ? 640 : n > 2 ? 330 : 440;
+      const gap = 40;
+      const left0 = (1280 - (n * w + (n - 1) * gap)) / 2;
+      const pos = (i: number) => (tall ? { left: 40, top: 330 + i * 250 } : { left: left0 + i * (w + gap), top: 250 });
+      return (
+        <>
+          <div className="tr-head">
+            <A d={0.2} k="fade" className="tr-eyebrow">
+              {o.eyebrow}
+            </A>
+            <A d={0.4} as="h2" className="tr-h tr-hs">
+              {o.title}
+            </A>
+          </div>
+          {o.cards.map((c, i) => (
+            <A key={c.name} d={at[i]} k="pop" className="tr-app tr-user" style={{ ...pos(i), width: w }}>
+              <b>{c.name}</b>
+              <i>{c.label}</i>
+              <span>{c.text}</span>
+            </A>
+          ))}
+          <Caps
+            x={tall ? 40 : 90}
+            y={tall ? 330 + n * 250 + 90 : 590}
+            w={tall ? 640 : 1100}
+            align="center"
+            items={[
+              ...o.cards.map((c, i) => ({ at: at[i], until: i < n - 1 ? at[i + 1] : end, text: c.cap })),
+              { at: end, until: 9999, text: o.outro },
+            ]}
+          />
+        </>
+      );
+    },
   };
 }
