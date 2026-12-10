@@ -11,8 +11,8 @@ const LOGOS = ['impactcraft', 'aspora', 'meesho', 'sensibull', 'teemfit'];
 const FACTS = [
   {
     k: 'Design lead',
-    n: '11+ years',
-    d: 'Hands-on design for AI-powered B2B tools and consumer fintech at Sensibull, ImpactCraft, Meesho and Aspora. Hired, mentored and reviewed designers along the way.',
+    n: 'Hands-on + manager',
+    d: 'Design for AI-powered B2B tools and consumer fintech at Sensibull, ImpactCraft, Meesho and Aspora. Hired, mentored and reviewed designers along the way.',
   },
   {
     k: 'Founder · teem.fit',
