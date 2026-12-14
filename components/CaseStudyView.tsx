@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import MdImage from '@/components/MdImage';
 import CaseStudyBlocks, { Banner, sectionNav } from '@/components/CaseStudyBlocks';
 import CaseStudyEnhancer from '@/components/CaseStudyEnhancer';
+import CaseTestimonial from '@/components/CaseTestimonial';
 import CaseTrailer from '@/components/trailer/CaseTrailer';
 import type { Block, GalleryBlock } from '@/lib/blocks';
 import { OVERVIEW, COPY_FIXES } from '@/lib/caseOverview';
@@ -87,6 +88,8 @@ export default function CaseStudyView({ c: raw }: { c: Record<string, any> }) {
         ) : (
           <ReactMarkdown components={{ img: MdImage }}>{c.body || ''}</ReactMarkdown>
         )}
+        {/* closing client video, only for case studies that have one */}
+        <CaseTestimonial slug={c.slug} />
         <div className="cs-links"><a href="/">← Back to home</a></div>
       </article>
       {useBlocks ? <CaseStudyEnhancer nav={nav} /> : null}

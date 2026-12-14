@@ -242,3 +242,23 @@ body.csb-rail-on .csb [id]{scroll-margin-top:96px}
 .cs-hero.cs-tint{position:relative;isolation:isolate}
 .cs-hero.cs-tint::before{content:'';position:absolute;left:0;right:0;top:-66px;height:min(760px,95vh);z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 11%,#fff) 0%,color-mix(in srgb,var(--accent) 5%,#fff) 40%,#fff 100%)}
+
+/* Closing testimonial video (components/CaseTestimonial.tsx): a big player after the
+   takeaways, as wide as the widest boards, with the quote and who said it under it. */
+.cs-body .cs-testi{margin-top:96px;margin-bottom:72px}
+.cs-body .cs-testi h2{margin:0 0 28px;font-size:clamp(30px,3.4vw,40px);line-height:1.1;text-align:center}
+.cs-testi-frame{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#111;box-shadow:0 30px 70px -34px rgba(20,20,40,.45)}
+.cs-testi-frame video{display:block;width:100%;height:100%;object-fit:cover}
+/* the whole frame is the button while the silent preview plays */
+.cs-testi-play{position:absolute;inset:0;width:100%;padding:0 0 28px;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.34));font:inherit}
+.cs-testi-play span{display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 24px 0 20px;border-radius:999px;background:#fff;color:var(--ink);font-size:16px;font-weight:500;box-shadow:0 8px 26px rgba(0,0,0,.24);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.cs-testi-play svg{width:15px;height:15px}
+.cs-testi-play:hover span{transform:scale(1.04)}
+.cs-testi-play:focus-visible{outline:none}
+.cs-testi-play:focus-visible span{outline:2px solid #fff;outline-offset:3px}
+.cs-testi-cap{max-width:712px;margin:32px auto 0;text-align:center}
+.cs-testi-cap blockquote{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.45;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.cs-testi-cap figcaption{display:flex;flex-direction:column;gap:2px;margin-top:16px;font-size:15px;line-height:1.45;color:var(--muted)}
+.cs-testi-cap figcaption b{color:var(--ink);font-weight:500}
+@media(max-width:640px){.cs-body .cs-testi{margin-top:64px;margin-bottom:52px}.cs-body .cs-testi h2{margin-bottom:20px}.cs-testi-frame{border-radius:16px}.cs-testi-play{padding-bottom:14px}.cs-testi-play span{height:42px;font-size:14.5px;padding:0 18px 0 15px}.cs-testi-cap{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.cs-testi-play span{transition:none}}

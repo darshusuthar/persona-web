@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { img } from '@/lib/media';
 
 type T = {
   id: string | number;
@@ -34,6 +35,10 @@ const PEOPLE: Record<string, { name?: string; role: string; quote: string }> = {
     role: 'Co-founder',
     quote: 'They went above and beyond simply creating an appealing design. Their designs make complex processes easy to navigate.',
   },
+  'Ashutosh Rungta': {
+    role: 'Product Head',
+    quote: '',
+  },
   'Kaitlin Guarino': {
     role: 'COO & Co-founder',
     quote: '',
@@ -52,6 +57,7 @@ const KIND: Record<string, 'B2B' | 'B2C'> = {
   EasyGTM: 'B2B',
   KreditMind: 'B2B',
   StratosX: 'B2B',
+  Aspora: 'B2C',
   Mumfy: 'B2C',
   SportsHedge: 'B2C',
 };
@@ -65,9 +71,10 @@ const SITE: Record<string, string> = {
   KreditMind: 'https://kreditmind.com/',
   StratosX: 'https://www.stratosx.ai/',
   Mumfy: 'https://mumfy.app/',
+  Aspora: 'https://www.aspora.com/',
 };
 
-// Testimonials that live in code rather than the CMS (no video). Approved by the person.
+// Testimonials that live in code rather than the CMS.
 const EXTRA: T[] = [
         {
           id: 'stratosx-kaitlin',
@@ -79,11 +86,22 @@ const EXTRA: T[] = [
           quote:
             'Airline recovery is complex by nature. Darshan designed it as one ecosystem: predicting disruptions, running live operations and optimising after, as three modules we sell to airlines.',
         },
+        {
+          id: 'aspora-ashutosh',
+          person_name: 'Ashutosh Rungta',
+          company: 'Aspora',
+          avatar_url: '/images/testimonials/ashutosh-aspora.jpg',
+          // in Supabase Storage; the web-ready file is exports/testimonials/ashutosh-aspora.mp4
+          video_url: img('testimonials/ashutosh-aspora.mp4'),
+          // from his video at 2:43, fillers trimmed
+          quote:
+            'A lot of users, including my close friends and family, use all the Aspora products, and they’ve repeatedly called out gold as the best design we have.',
+        },
 ];
 
-// The order the cards appear in, by company (CMS spelling included). Anything not
+// The order the cards appear in, by company (CMS spelling included): B2B first, then B2C. Anything not
 // listed goes after these, in CMS order.
-const ORDER = ['StratosX', 'ImpactCraft', 'EasyGTM', 'KreditMind', 'Mumfy', 'SportsHedge'];
+const ORDER = ['StratosX', 'ImpactCraft', 'EasyGTM', 'KreditMind', 'Aspora', 'Mumfy', 'SportsHedge'];
 const rank = (company?: string | null) => {
   const i = ORDER.indexOf(company === 'ImpacrCraft' ? 'ImpactCraft' : (company ?? ''));
   return i === -1 ? ORDER.length : i;
