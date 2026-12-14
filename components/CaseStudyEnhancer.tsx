@@ -13,6 +13,9 @@ type NavItem = { id: string; label: string; hideMobile: boolean };
 // Phones always get the pill bar. Add ?nav=pill to a case study URL to compare.
 type NavStyle = 'rail' | 'pill';
 
+// taller than any real phone: a full scrolling page (matches the 242cqw cut in case-study.css)
+const isLong = (img: HTMLImageElement) => img.naturalHeight > img.naturalWidth * 2.42;
+
 export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
   const [active, setActive] = useState(-1);
   const [showNav, setShowNav] = useState(false);
@@ -23,7 +26,7 @@ export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('nav') === 'pill') setStyle('pill');
   }, []);
-  const [zoom, setZoom] = useState<{ src: string; cap: string } | null>(null);
+  const [zoom, setZoom] = useState<{ src: string; cap: string; long: boolean } | null>(null);
 
   // Reveal on scroll. Content stays visible if JS never runs.
   useEffect(() => {
@@ -124,6 +127,17 @@ export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
     else setTimeout(settle, 900);
   };
 
+  // Very long phone screens are cut to a phone's height in CSS; mark them so they say there's more.
+  useEffect(() => {
+    const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('.csb-frame img'));
+    const mark = (e: Event | HTMLImageElement) => {
+      const img = (e instanceof Event ? e.target : e) as HTMLImageElement;
+      if (isLong(img)) img.parentElement?.classList.add('long');
+    };
+    imgs.forEach((img) => (img.complete ? mark(img) : img.addEventListener('load', mark, { once: true })));
+    return () => imgs.forEach((img) => img.removeEventListener('load', mark));
+  }, []);
+
   // Lightbox for phones and boards.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -131,7 +145,7 @@ export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
       if (!img || img.closest('.csb-banner')) return;
       const fig = img.closest('figure');
       const cap = fig?.querySelector('figcaption')?.textContent || img.alt || '';
-      setZoom({ src: img.currentSrc || img.src, cap });
+      setZoom({ src: img.currentSrc || img.src, cap, long: isLong(img) });
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
@@ -208,7 +222,7 @@ export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
         </nav>
       ) : null}
       {zoom ? (
-        <div className="csb-lb" onClick={() => setZoom(null)} role="dialog" aria-label="Image preview">
+        <div className={`csb-lb${zoom.long ? ' long' : ''}`} onClick={() => setZoom(null)} role="dialog" aria-label="Image preview">
           <button className="x" aria-label="Close">
             ×
           </button>

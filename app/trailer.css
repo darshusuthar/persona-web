@@ -225,10 +225,6 @@
 .tr-feel li.bad b{color:#f3b096}
 
 /* ---------- 6 · the quote ---------- */
-.tr-quote{margin:0;font-size:112px;line-height:1.05;font-weight:500;letter-spacing:-.035em}
-.tr-quote span{display:inline-block;margin-right:.24em}
-.tr-quote span:last-child{margin-right:0}
-.tall .tr-quote{font-size:110px;max-width:6ch}
 
 /* ---------- 7 · five things we heard, one at a time ---------- */
 .tr-cyc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 100px;opacity:0;animation:trCycIn .7s var(--d) cubic-bezier(.2,.8,.2,1) forwards,trCycOut .45s var(--e) ease forwards}

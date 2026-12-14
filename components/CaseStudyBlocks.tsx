@@ -2,6 +2,11 @@ import type { CSSProperties, ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import MdImage from '@/components/MdImage';
+import DemoVideo from '@/components/DemoVideo';
+import EmotionJourney, { canPlot } from '@/components/EmotionJourney';
+import KeyDecisions, { isDecisionsTable } from '@/components/KeyDecisions';
+import PriorityMap, { isPriorityTable } from '@/components/PriorityMap';
+import { ResearchPeople, ResearchSteps, isPeopleTable, isStepsTable } from '@/components/ResearchMap';
 import type {
   Block,
   DecisionBlock,
@@ -19,8 +24,30 @@ import type {
 // Cards, which belong to the text above them). Wide trays, boards and quotes
 // sit between sections. Spacing then falls out of normal margin collapsing.
 
-const md = (s: string) => (
-  <ReactMarkdown remarkPlugins={[[remarkGfm, { singleTilde: false }]]} components={{ img: MdImage }}>
+// Some tables are drawn as visuals, told apart by their headings: the emotional journey graph,
+// who was interviewed, the research steps, the prioritisation map, and the key design decisions. Every other table stays a table.
+type Hast = { type: string; tagName?: string; value?: string; children?: Hast[] };
+const textOf = (n: Hast): string => n.value ?? (n.children ?? []).map(textOf).join('');
+const find = (n: Hast, tag: string): Hast[] =>
+  (n.children ?? []).flatMap((c) => (c.tagName === tag ? [c] : find(c, tag)));
+function MdTable({ node, children }: { node?: unknown; children?: ReactNode }) {
+  const [head, ...rows] = find(node as Hast, 'tr').map((r) =>
+    (r.children ?? []).filter((c) => c.tagName === 'th' || c.tagName === 'td').map((c) => textOf(c).trim())
+  );
+  if (head?.[0] === 'Stage' && /felt/i.test(head[1] ?? '') && canPlot(rows)) return <EmotionJourney rows={rows} />;
+  if (isPeopleTable(head, rows)) return <ResearchPeople head={head} rows={rows} />;
+  if (isPriorityTable(head, rows)) return <PriorityMap rows={rows} />;
+  if (isDecisionsTable(head)) return <KeyDecisions rows={rows} />;
+  if (isStepsTable(head)) return <ResearchSteps rows={rows} />;
+  return <table>{children}</table>;
+}
+
+// `pill` goes at the end of the heading, on its line.
+const md = (s: string, pill?: ReactNode) => (
+  <ReactMarkdown
+    remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
+    components={{ img: MdImage, table: MdTable, ...(pill ? { h3: ({ children }) => <h3>{children} {pill}</h3> } : {}) }}
+  >
     {s || ''}
   </ReactMarkdown>
 );
@@ -39,12 +66,19 @@ const plain = (s: string) => (s || '').replace(/[*_`~]/g, '').trim();
 
 const cols = (n: number) => `g${Math.min(5, Math.max(1, Number(n) || 1))}`;
 
+// Very long screens are trimmed to a phone's height. These ones share the same top half, so their
+// preview starts lower, at the card that differs (distance from the top, in % of the width).
+const PREVIEW_FROM: [RegExp, number][] = [[/\/aspora\/nh_\d/, 190]];
+
 function Phone({ item }: { item: GalleryItem }) {
   if (!item?.url) return null;
+  const from = PREVIEW_FROM.find(([re]) => re.test(item.url))?.[1];
   return (
     <figure className="csb-phone">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={item.url} alt={plain(item.caption)} loading="lazy" />
+      <span className={`csb-frame${from ? ' mid' : ''}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={item.url} alt={plain(item.caption)} loading="lazy" style={from ? { marginTop: `-${from}cqw` } : undefined} />
+      </span>
       {item.caption ? <figcaption>{inline(item.caption)}</figcaption> : null}
     </figure>
   );
@@ -76,12 +110,14 @@ export function Banner({ block }: { block: GalleryBlock }) {
 }
 
 function Text({ b }: { b: TextBlock }) {
+  const pill = b.tag ? <span className={`csb-tag ${b.tone || ''}`.trim()}>{b.tag}</span> : null;
+  const titled = /^###\s/.test(b.markdown || '');
   return (
     <div
       className={`csb-text${b.style === 'intro' ? ' csb-intro' : ''}${b.tag ? ' has-tag' : ''}`}
     >
-      {b.tag ? <span className={`csb-tag ${b.tone || ''}`.trim()}>{b.tag}</span> : null}
-      <div className="csb-md">{md(b.markdown)}</div>
+      {titled ? null : pill}
+      <div className="csb-md">{md(b.markdown, titled ? pill : null)}</div>
     </div>
   );
 }
@@ -253,10 +289,14 @@ function renderBreakout(b: Block, key: string | number, style?: CSSProperties): 
   if (b.type === 'image') {
     return (
       <figure className={`${b.style === 'xboard' ? 'csb-xwide' : 'csb-wide'} csb-reveal`} key={key} style={style}>
-        <div className="csb-board">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={b.url} alt={plain(b.caption)} loading="lazy" />
-        </div>
+        {b.video ? (
+          <DemoVideo src={b.video} poster={b.url} label={plain(b.caption)} />
+        ) : (
+          <div className={`csb-board${b.pan ? ' pan' : ''}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.url} alt={plain(b.caption)} loading="lazy" />
+          </div>
+        )}
         {b.caption ? <figcaption>{inline(b.caption)}</figcaption> : null}
       </figure>
     );

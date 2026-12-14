@@ -14,7 +14,7 @@ export type TextBlock = {
   markdown: string;
   // Case-study extras (all optional)
   style?: '' | 'intro'; // intro = larger paragraph text
-  tag?: string; // small pill above the text, e.g. "Wave 1 · Dropped"
+  tag?: string; // small pill after the title, e.g. "Dropped"
   tone?: Tone; // pill colour
   anchor?: string; // section id, e.g. "problem"
   nav?: string; // label in the floating section nav
@@ -26,6 +26,8 @@ export type ImageBlock = {
   url: string;
   caption: string;
   style?: '' | 'board' | 'xboard'; // board = wide frame (860px), xboard = extra wide (1112px, same as phone trays)
+  video?: string; // a silent screen recording shown instead; url is then its still
+  pan?: boolean; // a very wide sheet: on phones it swipes sideways inside its frame
 };
 export type VideoBlock = { id: string; type: 'video'; url: string };
 export type EmbedBlock = { id: string; type: 'embed'; url: string; html: string };

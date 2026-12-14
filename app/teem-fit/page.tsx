@@ -1,7 +1,8 @@
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import TeemReveal from '@/components/teem/TeemReveal';
-import TeemStack from '@/components/teem/TeemStack';
+import TeemPhases from '@/components/teem/TeemPhases';
+import TeemJourney from '@/components/teem/TeemJourney';
 import TeemVideos from '@/components/teem/TeemVideos';
 import { img } from '@/lib/media';
 import './teem.css';
@@ -74,10 +75,12 @@ export default function TeemFitPage() {
             />
           </section>
 
+          {/* the plan: scope of each phase */}
+          <TeemPhases />
         </div>
 
-        {/* approach — pinned card stack (full-bleed) */}
-        <TeemStack />
+        {/* how phase one came together, told on scroll (full-bleed) */}
+        <TeemJourney />
 
         {/* ===== ACT 3 — THE PRODUCT (full-bleed dark) ===== */}
         <section className="tf-inside">

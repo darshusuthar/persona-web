@@ -7,7 +7,7 @@ import CaseStudyEnhancer from '@/components/CaseStudyEnhancer';
 import CaseTestimonial from '@/components/CaseTestimonial';
 import CaseTrailer from '@/components/trailer/CaseTrailer';
 import type { Block, GalleryBlock } from '@/lib/blocks';
-import { OVERVIEW, COPY_FIXES } from '@/lib/caseOverview';
+import { OVERVIEW, COPY_FIXES, BLOCK_SWAPS, BLOCKS_AFTER, BLOCKS_HIDDEN } from '@/lib/caseOverview';
 import { BRANDS } from '@/lib/brands';
 import '@/app/work/case-study.css';
 import '@/app/feedback.css';
@@ -24,7 +24,11 @@ function fix<T>(v: T): T {
 export default function CaseStudyView({ c: raw }: { c: Record<string, any> }) {
   const c = fix(raw);
   const o = OVERVIEW[c.slug as string];
-  const allBlocks: Block[] = Array.isArray(c.blocks) ? c.blocks : [];
+  const allBlocks: Block[] = (Array.isArray(c.blocks) ? (c.blocks as Block[]) : []).flatMap((b) => {
+    const id = b?.id ?? '', after = BLOCKS_AFTER[id];
+    if (BLOCKS_HIDDEN.has(id)) return [];
+    return [BLOCK_SWAPS[id] ?? b, ...(after ?? [])];
+  });
   // A "banner" gallery is shown in the header, in place of the cover image.
   const banner = allBlocks.find(
     (b): b is GalleryBlock => b?.type === 'gallery' && b.layout === 'banner'
@@ -63,20 +67,17 @@ export default function CaseStudyView({ c: raw }: { c: Record<string, any> }) {
             ) : null}
           </div>
           {o ? (
-            // Fixed overview, same fields in the same order on every case study.
+            // the whole story at a glance, the same three cards on every case study
             <div className="cs-brief">
-              <div><b>My role</b><span>{o.role}</span></div>
-              <div><b>Worked with</b><span>{o.team}</span></div>
-              <div><b>Where the problem came from</b><span>{o.source}</span></div>
-              <div><b>The biggest challenge</b><span>{o.challenge}</span></div>
-              <div><b>What I did differently</b><span>{o.different}</span></div>
-              <div><b>Impact</b><span>{o.impact}</span></div>
+              <div><b>Problem</b><strong>{o.problem.title}</strong><p>{o.problem.text}</p></div>
+              <div><b>Solution</b><strong>{o.solution.title}</strong><p>{o.solution.text}</p></div>
+              <div className="res"><b>Result</b><strong>{o.result.title}</strong><p>{o.result.text}</p></div>
             </div>
           ) : null}
         </div>
         {banner ? (
           <Banner block={banner} />
-        ) : c.cover_url ? (
+        ) : c.cover_url && !o?.noCover ? (
           <div className="cs-banner">
             <img src={c.cover_url} alt={c.title} />
           </div>

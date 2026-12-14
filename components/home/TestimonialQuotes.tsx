@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { img } from '@/lib/media';
+import { GIRISH_QUOTE } from '@/lib/quotes';
 
 type T = {
   id: string | number;
@@ -21,7 +22,7 @@ type T = {
 const PEOPLE: Record<string, { name?: string; role: string; quote: string }> = {
   'Girish Phansalkar': {
     role: 'Co-founder',
-    quote: 'We were already demoing the product, but this new version changed how those demos land. Customers get it faster, and our confidence and conversions are both higher.',
+    quote: GIRISH_QUOTE,
   },
   'Arun Amudhan': {
     role: 'Founder',

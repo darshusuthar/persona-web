@@ -8,15 +8,14 @@ import { img } from '@/lib/media';
 // It starts playing by itself, without sound, once half of it is on screen (browsers
 // don't allow sound before a click). "Play with sound" restarts it from the beginning
 // with sound and the normal player controls. It pauses when scrolled away.
-// Quotes are from the videos, with fillers trimmed.
-type Testimonial = { first: string; name: string; role: string; quote: string; video: string; poster: string };
+// Only the name and role sit below it: the video speaks for itself.
+type Testimonial = { first: string; name: string; role: string; video: string; poster: string };
 
 const TESTIMONIALS: Record<string, Testimonial> = {
   impactcraft: {
     first: 'Girish',
     name: 'Girish Phansalkar',
     role: 'Co-founder & CEO, ImpactCraft',
-    quote: 'It never felt like we were working with an extended team. It felt like we were working with our own team members.',
     video: img('testimonials/test-video-1.mp4'),
     poster: '/images/testimonials/girish-poster.jpg',
   },
@@ -24,8 +23,6 @@ const TESTIMONIALS: Record<string, Testimonial> = {
     first: 'Ashutosh',
     name: 'Ashutosh Rungta',
     role: 'Product Head, Aspora',
-    quote:
-      'A lot of users, including my close friends and family, use all the Aspora products, and they’ve repeatedly called out gold as the best design we have.',
     video: img('testimonials/ashutosh-aspora.mp4'),
     poster: '/images/testimonials/ashutosh-poster.jpg',
   },
@@ -93,13 +90,10 @@ export default function CaseTestimonial({ slug }: { slug: string }) {
           </button>
         )}
       </div>
-      <figure className="cs-testi-cap">
-        <blockquote>“{t.quote}”</blockquote>
-        <figcaption>
-          <b>{t.name}</b>
-          <span>{t.role}</span>
-        </figcaption>
-      </figure>
+      <div className="cs-testi-cap">
+        <b>{t.name}</b>
+        <span>{t.role}</span>
+      </div>
     </div>
   );
 }

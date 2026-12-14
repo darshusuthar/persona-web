@@ -23,6 +23,7 @@ html:has(.csb){scroll-behavior:smooth;scroll-padding-top:90px}
 .cs-body .csb .csb-intro p{font-size:20px;line-height:1.6}
 .cs-body .csb .csb-src{font-size:13px;color:var(--muted)}
 .csb-tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;padding:5px 10px;border-radius:999px;background:var(--csb-soft);color:var(--muted);margin:0 0 10px}
+.cs-body .csb h3 .csb-tag{margin:0 0 0 6px;vertical-align:middle;position:relative;top:-2px;white-space:nowrap}
 .csb-tag.kept{background:#e7f3eb;color:var(--csb-green)}
 .csb-tag.dropped{background:#fbe8e4;color:var(--csb-red)}
 .csb-tag.partly{background:var(--csb-gold-soft);color:var(--csb-gold)}
@@ -67,23 +68,39 @@ html:has(.csb){scroll-behavior:smooth;scroll-padding-top:90px}
 .csb-breakout{width:min(1112px,calc(100vw - 48px));margin-left:calc(50% - min(556px,50vw - 24px));margin-top:18px}
 .csb-board{border-radius:16px;overflow:hidden;background:#141414;cursor:zoom-in}
 .csb-board img{width:100%;display:block}
+/* a silent screen recording (components/DemoVideo.tsx) */
+.csb-demo{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.csb-demo video{display:block;width:100%;height:auto;aspect-ratio:1708/1386}
+.csb-demo button{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(20,20,22,.72);color:#fff;cursor:pointer}
+.csb-demo button svg{width:18px;height:18px}
+.csb-board.pan{background:#f8fafc}
+@media(max-width:860px){.csb-board.pan{overflow-x:auto;-webkit-overflow-scrolling:touch;cursor:auto}.csb-board.pan img{width:1800px;max-width:none;pointer-events:none}}
 .csb figure{margin:0}
 .csb figcaption{font-size:14px;line-height:1.5;color:var(--muted);text-align:center;margin-top:12px}
 .cs-body .csb figcaption strong{color:var(--ink)}
 .csb-figure{margin:34px 0}
 .csb-figure img{width:100%;border-radius:14px;display:block}
-.csb-gallery{display:grid;gap:22px;row-gap:52px;align-items:start}
+/* --pw: how wide a phone screen is drawn. It follows the window's height, so a whole screen and
+   its caption fit in view under the nav; click to see it bigger. */
+.csb-gallery{--pw:clamp(170px,calc((100vh - 290px)*.46),236px);display:grid;gap:26px;row-gap:44px;align-items:start}
 .csb-gallery.g1{grid-template-columns:minmax(0,260px);justify-content:center;margin-top:8px}
-.csb-gallery.g2{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
-.csb-gallery.g3{grid-template-columns:repeat(3,1fr)}
-.csb-gallery.g4{grid-template-columns:repeat(4,1fr)}
-.csb-gallery.g5{grid-template-columns:repeat(5,1fr)}
+.csb-gallery.g2{grid-template-columns:repeat(2,minmax(0,var(--pw)));justify-content:center}
+.csb-gallery.g3{grid-template-columns:repeat(3,minmax(0,var(--pw)));justify-content:center}
+.csb-gallery.g4{grid-template-columns:repeat(4,minmax(0,var(--pw)));justify-content:center}
+.csb-gallery.g5{grid-template-columns:repeat(5,minmax(0,var(--pw)));justify-content:center}
 .csb-gallery figure{display:flex;flex-direction:column-reverse}
 .csb-gallery figcaption{display:block;text-align:left;font-size:13.5px;margin:0 0 8px;line-height:1.35}
 .csb-phone{cursor:zoom-in}
-.csb-phone img{display:block;width:100%;border-radius:22px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 34px -18px rgba(0,0,0,.25);transition:transform .3s ease}
-.csb-phone:hover img{transform:translateY(-3px)}
+.csb-phone img{display:block;width:100%}
+.csb-gallery .csb-phone{container-type:inline-size}
+/* the frame: very long screens stop at a phone's height, and say there's more */
+.csb-frame{position:relative;display:block;max-height:242cqw;overflow:hidden;border-radius:20px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 34px -18px rgba(0,0,0,.25);transition:transform .3s ease}
+.csb-phone:hover .csb-frame{transform:translateY(-3px)}
+.csb-frame.long::before{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,rgba(255,255,255,.96) 80%);pointer-events:none}
+.csb-frame.long::after{content:"See full screen";position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:9px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1;font-weight:500;white-space:nowrap;pointer-events:none}
+.csb-frame.mid{box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 34px -18px rgba(0,0,0,.25);-webkit-mask:linear-gradient(transparent,#000 56px);mask:linear-gradient(transparent,#000 56px)}
 .csb-tray{background:var(--csb-soft);border-radius:20px;padding:34px}
+@media(min-width:901px){.csb-xwide>.csb-tray{width:fit-content;max-width:100%;margin-inline:auto;box-sizing:border-box}}
 
 /* hero banner of phones (replaces the single cover image) */
 .cs-hero .csb-banner{width:min(860px,calc(100% - 48px));margin:64px auto 0;padding:56px 48px;background:linear-gradient(180deg,#f7f1e6,#f5f5f7);border-radius:20px;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;gap:28px;box-sizing:border-box}
@@ -105,6 +122,11 @@ html:has(.csb){scroll-behavior:smooth;scroll-padding-top:90px}
 .csb-lb{position:fixed;inset:0;background:rgba(20,20,22,.94);z-index:100;overflow:hidden;cursor:zoom-out;display:flex;align-items:center;justify-content:center;padding:56px 3vw 64px;box-sizing:border-box}
 /* the whole image always fits on screen, whatever its size (boards included) */
 .csb-lb img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px}
+/* a long screen keeps a readable width and scrolls */
+.csb-lb.long{align-items:flex-start;overflow-y:auto;overscroll-behavior:contain}
+.csb-lb.long img{width:min(420px,88vw);max-height:none;flex:none}
+/* the caption sits over the scrolling screen, so it gets a solid pill */
+.csb-lb.long .cap{left:50%;right:auto;bottom:18px;transform:translateX(-50%);max-width:86vw;padding:10px 16px;border-radius:999px;background:rgba(20,20,22,.9);color:#fff}
 .csb-lb .x{position:fixed;top:16px;right:22px;color:#fff;font:400 32px/1 var(--font-poppins),sans-serif;background:none;border:0;cursor:pointer}
 .csb-lb .cap{position:fixed;left:0;right:0;bottom:0;color:#ddd;font-size:14px;text-align:center;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 .csb-lb .tip{position:fixed;top:20px;left:24px;color:#aaa;font-size:13px}
@@ -116,12 +138,14 @@ html:has(.csb){scroll-behavior:smooth;scroll-padding-top:90px}
 .csb-reveal.pending{opacity:0;transform:translateY(44px) scale(.985);filter:blur(5px)}
 
 @media (max-width:900px){
-  .csb-gallery.g4,.csb-gallery.g5{grid-template-columns:repeat(3,1fr)}
+  .csb-gallery.g4,.csb-gallery.g5{grid-template-columns:repeat(3,minmax(0,var(--pw)))}
   .csb-waves{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
   .csb,.cs-body .csb p,.cs-body .csb li{font-size:16px}
   .csb-pillnav{top:12px}
+  .csb-frame.long::after{bottom:10px;padding:7px 10px;font-size:11px}
+  .csb-frame.long::before{height:72px}
   .csb-pillnav a{padding:7px 12px;font-size:13px}
   .csb-pillnav a.hide-sm{display:none}
   .cs-hero .csb-banner{padding:28px 16px;gap:10px}
@@ -188,7 +212,7 @@ html:has(.csb){scroll-behavior:smooth;scroll-padding-top:90px}
    The line under each step darkens as you read through that section.
    It lives in the margin outside the widest content (the 1112px trays and boards), so it
    never sits on top of anything and never has to hide:
-     ≥1440px     full labels, tucked against the left edge of the widest content
+     ≥1440px     full labels, at the far left of the window
      1240–1439px circles only (labels on hover)
      <1240px     no margin left: the section pill bar is used instead, as on phones */
 .csb-rail{display:none}
@@ -197,7 +221,7 @@ body.csb-rail-on .csb [id]{scroll-margin-top:96px}
   .csb-pillnav.sm-only{display:none}
   body.csb-rail-on.csb-secnav .ap-nav{transform:none}
   .csb-rail{display:block;position:fixed;z-index:40;top:50%;
-    left:max(16px,calc((100vw - 1112px) / 2 - 152px));
+    left:24px;
     transform:translate(-10px,-50%);opacity:0;pointer-events:none;
     transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}
   .csb-rail.show{opacity:1;transform:translate(0,-50%);pointer-events:auto}
@@ -256,9 +280,114 @@ body.csb-rail-on .csb [id]{scroll-margin-top:96px}
 .cs-testi-play:hover span{transform:scale(1.04)}
 .cs-testi-play:focus-visible{outline:none}
 .cs-testi-play:focus-visible span{outline:2px solid #fff;outline-offset:3px}
-.cs-testi-cap{max-width:712px;margin:32px auto 0;text-align:center}
-.cs-testi-cap blockquote{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.45;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
-.cs-testi-cap figcaption{display:flex;flex-direction:column;gap:2px;margin-top:16px;font-size:15px;line-height:1.45;color:var(--muted)}
-.cs-testi-cap figcaption b{color:var(--ink);font-weight:500}
-@media(max-width:640px){.cs-body .cs-testi{margin-top:64px;margin-bottom:52px}.cs-body .cs-testi h2{margin-bottom:20px}.cs-testi-frame{border-radius:16px}.cs-testi-play{padding-bottom:14px}.cs-testi-play span{height:42px;font-size:14.5px;padding:0 18px 0 15px}.cs-testi-cap{margin-top:22px}}
+.cs-testi-cap{display:flex;flex-direction:column;gap:2px;margin:24px auto 0;text-align:center;font-size:15px;line-height:1.45;color:var(--muted)}
+.cs-testi-cap b{color:var(--ink);font-weight:500}
+@media(max-width:640px){.cs-body .cs-testi{margin-top:64px;margin-bottom:52px}.cs-body .cs-testi h2{margin-bottom:20px}.cs-testi-frame{border-radius:16px}.cs-testi-play{padding-bottom:14px}.cs-testi-play span{height:42px;font-size:14.5px;padding:0 18px 0 15px}.cs-testi-cap{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.cs-testi-play span{transition:none}}
+
+/* Emotional journey graph (components/EmotionJourney.tsx): the line draws itself and the
+   faces pop in along it when the section scrolls into view (.csb-reveal loses .pending). */
+.ej{margin-top:28px;padding:34px;border-radius:20px;background:#fbfbfc radial-gradient(circle,#e6e6ea 1px,transparent 1.3px) 0 0/20px 20px}
+.ej svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
+.ej .ej-v{display:none}
+.ej-ax{font-size:12px;font-weight:500;fill:var(--muted)}
+.ej-zero{stroke:#cfcfd6;stroke-width:1.2;stroke-dasharray:4 5;fill:none}
+.ej-drop{stroke:#e3e3e8;stroke-width:1;fill:none}
+.ej-fill{opacity:.09;transition:opacity 1.2s ease .6s}
+.ej-line{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.7s cubic-bezier(.45,0,.3,1) .2s}
+.ej-face{transition:transform .5s cubic-bezier(.2,.9,.3,1.3),opacity .3s ease}
+.ej-feel{font-size:14.5px;font-weight:500;text-anchor:middle;paint-order:stroke;stroke:#fbfbfc;stroke-width:5px;stroke-linejoin:round}
+.ej-stage{font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.ej-l{text-anchor:start}
+.csb-reveal.pending .ej-line{stroke-dashoffset:1}
+.csb-reveal.pending .ej-fill{opacity:0}
+.csb-reveal.pending .ej-face{transform:scale(.4);opacity:0}
+@media(max-width:860px){.ej{padding:22px 18px}.ej .ej-h{display:none}.ej .ej-v{display:block;max-width:420px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.ej-line,.ej-fill,.ej-face{transition:none}}
+
+/* Who we spoke to, and how the research ran (components/ResearchMap.tsx). Purple is people,
+   amber is accounts: in the tree, its lines and the tags. */
+.rm{margin-top:28px;padding:30px 34px 34px;border-radius:20px;background:#fbfbfc radial-gradient(circle,#e6e6ea 1px,transparent 1.3px) 0 0/20px 20px}
+.rm+.rm{margin-top:16px}
+.cs-body .csb .rm p{margin:0}
+.cs-body .csb .rm .rm-title{margin:0 0 20px;font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.rm-tree{display:grid;grid-template-columns:560fr 440fr;column-gap:44px;align-items:stretch}
+.rm-tree svg{display:block;width:100%;height:auto;overflow:visible}
+/* the three rows sit level with the three levels of the tree */
+.cs-body .csb .rm-tree ul{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:134fr 136fr 170fr}
+.cs-body .csb .rm-tree li{margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;line-height:1.5}
+.cs-body .csb .rm-tree li+li{border-top:1px solid #e4e4e9}
+.cs-body .csb .rm li b{font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.rm li b em{font-style:normal;font-weight:400;color:var(--muted);margin-left:8px}
+.cs-body .csb .rm li p{font-size:14.5px;line-height:1.5;margin:4px 0 0;color:#55555c}
+.rm-tags{display:flex;gap:6px;margin-top:10px}
+.rm-tags i{font-style:normal;font-size:12.5px;line-height:1;padding:6px 11px;border-radius:999px;border:1px dashed #d6d6dd;color:#74747d;text-decoration:line-through;text-decoration-color:#b9b9c2}
+.rm-tags i.on{text-decoration:none;border-style:solid}
+.rm-tags .p.on{background:#efedff;border-color:#d5cffb;color:#4a3ac6}
+.rm-tags .a.on{background:#fdf3e0;border-color:#f0d9ae;color:#8a5608}
+.cs-body .csb .rm-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.cs-body .csb .rm-steps li{position:relative;margin:0;padding:20px 20px 22px;background:#fff;border:1px solid #e6e6eb;border-radius:16px;line-height:1.5}
+/* the arrow to the next step */
+.rm-steps li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:7px;height:7px;border:solid #a9a9b3;border-width:1.6px 1.6px 0 0;transform:translateY(-50%) rotate(45deg)}
+.rm-ic{display:grid;place-items:center;width:38px;height:38px;margin-bottom:14px;border-radius:50%;background:#efedff;color:#4a3ac6}
+.rm-ic svg{width:20px;height:20px}
+.rm-pop{transition:transform .45s cubic-bezier(.2,.9,.3,1.25),opacity .3s ease}
+.rm-link{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .9s ease .3s}
+.csb-reveal.pending .rm-pop{transform:scale(.5);opacity:0}
+.csb-reveal.pending .rm-link{stroke-dashoffset:1}
+@media(max-width:860px){
+  .rm{padding:22px 18px 24px}
+  .rm-tree{grid-template-columns:1fr;row-gap:14px}
+  .rm-tree svg{max-width:440px;margin:0 auto}
+  .cs-body .csb .rm-tree ul{grid-template-rows:none}
+  .cs-body .csb .rm-tree li{padding:16px 0}
+  .cs-body .csb .rm-tree li:last-child{padding-bottom:0}
+  .cs-body .csb .rm-steps ol{grid-template-columns:1fr;gap:26px}
+  .rm-steps li:not(:last-child)::after{right:50%;top:auto;bottom:-15px;transform:translateX(50%) rotate(135deg)}
+}
+@media(prefers-reduced-motion:reduce){.rm-pop,.rm-link{transition:none}}
+
+/* Key design decisions (components/KeyDecisions.tsx): a 2 by 2 grid as wide as the text. Cards share their rows
+   (icon, title, what), so each lines up across the row */
+.cs-body .csb .kd{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:16px;row-gap:16px}
+.cs-body .csb .kd li{margin:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:22px 22px 24px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.kd-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#efedff;color:#4a3ac6}
+.kd-ic svg{width:21px;height:21px}
+.cs-body .csb .kd li b{margin-top:16px;font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-.015em}
+.cs-body .csb .kd li p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#55555c}
+@media(max-width:620px){.cs-body .csb .kd{grid-template-columns:1fr;row-gap:12px}.cs-body .csb .kd li{display:block;padding:20px}.cs-body .csb .kd li b{display:block;margin-top:14px}}
+
+/* How the feed decides what comes first (components/PriorityMap.tsx), in an .rm panel:
+   the map on the left, the four questions on the right */
+.pm{display:grid;grid-template-columns:620fr 400fr;column-gap:44px;padding-top:34px}
+.pm-map{display:grid;grid-template-columns:20px 1fr;grid-template-rows:1fr auto;gap:10px 12px;min-width:0}
+.pm-grid{position:relative;display:grid;grid-template:1fr 1fr/1fr 1fr;gap:6px;height:460px}
+.pm-z{padding:13px 16px;border-radius:14px;background:#fff;border:1px solid #e6e6eb;font-size:13.5px;line-height:1.3;font-weight:500;color:var(--muted)}
+.pm-z.first{background:#f3f1ff;border-color:#d5cffb;color:#4a3ac6}
+.pm-at{position:absolute;transform:translate(-50%,-50%)}
+.pm-at>.rm-pop{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pm-at b,.pm-chip{border:1px solid;border-radius:999px;font-size:13.5px;line-height:1;font-weight:500;padding:7px 12px;white-space:nowrap}
+.pm-at small{font-size:12.5px;line-height:1.3;color:#55555c;white-space:nowrap}
+.pm-x,.pm-y{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.pm-x{grid-column:2}
+.pm-y{writing-mode:vertical-rl;transform:rotate(180deg)}
+.pm-x i,.pm-y i{font-style:normal}
+.pm-x b,.pm-y b{font-weight:500;color:var(--ink)}
+.cs-body .csb .pm-asks{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(4,1fr)}
+.cs-body .csb .pm-asks li{margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.5}
+.cs-body .csb .pm-asks li+li{border-top:1px solid #e4e4e9}
+.pm-chip{margin-top:9px;background:#f1f1f4;border-color:#dcdce2;color:#3f3f46;font-size:12.5px;padding:6px 11px}
+@media(max-width:1000px){
+  .pm{grid-template-columns:1fr;row-gap:22px}
+  .cs-body .csb .pm-asks{grid-template-rows:none}
+  .cs-body .csb .pm-asks li{padding:16px 0}
+  .cs-body .csb .pm-asks li:last-child{padding-bottom:0}
+}
+@media(max-width:620px){
+  .pm{padding-top:22px}
+  .pm-map{grid-template-columns:16px 1fr;gap:8px}
+  .pm-grid{height:400px;gap:4px}
+  .pm-z{padding:10px 11px;font-size:12.5px}
+  .pm-at b{font-size:12.5px;padding:6px 10px}
+  .pm-at small{display:none}
+}

@@ -1,3 +1,4 @@
+import { GIRISH_QUOTE } from '@/lib/quotes';
 import { img } from '@/lib/media';
 import { A, vars, type Trailer } from './types';
 import { Caps, Spotlight, findingsScene, rt, timeline, type Finding, type SpotDef } from './draw';
@@ -595,26 +596,6 @@ export const IMPACTCRAFT: Trailer = {
       ),
     },
     {
-      id: 'quote',
-      label: '“You figure it out”',
-      dur: 6,
-      say: 'You figure it out. That is what vague clients often left CSMs with.',
-      render: () => (
-        <>
-          <h2 className="tr-quote">
-            {['“You', 'figure', 'it', 'out.”'].map((w, i) => (
-              <A key={w} as="span" d={0.4 + i * 0.35} k="blur">
-                {w}
-              </A>
-            ))}
-          </h2>
-          <A d={2.6} className="tr-p tr-small">
-            What vague clients often left CSMs with.
-          </A>
-        </>
-      ),
-    },
-    {
       id: 'heard',
       label: 'What we heard',
       dur: HEARD_T.end + 0.3,
@@ -877,12 +858,11 @@ export const IMPACTCRAFT: Trailer = {
       id: 'voice',
       label: 'The verdict',
       dur: 10,
-      say: 'Girish Phansalkar, co-founder and CEO of ImpactCraft: we were already demoing the product, but this new version changed how those demos land. Customers get it faster, and our confidence and conversions are both higher.',
+      say: `Girish Phansalkar, co-founder and CEO of ImpactCraft: ${GIRISH_QUOTE}`,
       render: () => (
         <>
           <A d={0.3} k="blur" as="blockquote" className="tr-voice">
-            “We were already demoing the product, but this new version changed how those demos land. Customers get
-            it faster, and our confidence and conversions are both higher.”
+            “{GIRISH_QUOTE}”
           </A>
           <A d={2.4} className="tr-by">
             <b>Girish Phansalkar</b>
