@@ -167,10 +167,10 @@ export const COPY_FIXES: [string, string][] = [
   ['B2B SaaS · Generative AI · ImpactCraft', 'Generative AI · B2B SaaS'],
   // ImpactCraft emotional journey: the graph dips, so the day isn't a climb (also for the next SQL)
   ['a long climb through friction that only releases right at the end', 'a long dip into friction that only lifts right at the end'],
-  // ImpactCraft User research: the Method paragraph becomes two visuals (ResearchMap.tsx; also for the
-  // next SQL). "How many" is empty until Darshan confirms the count for each level.
+  // ImpactCraft User research visuals (ResearchMap.tsx): where we went, a count for each level, and
+  // the plan's direction and expected result (for the next SQL). The counts (2, 4, 6) and "2 days"
+  // at each office are placeholders until Darshan confirms them.
   [
-    "Method: role and responsibility mapping, KPI review (time-to-go-live, adoption rate, change-request resolution, CSAT in hypercare), a stage-by-stage workflow audit with mediums and emotions, and a pains-vs-opportunities synthesis.",
     `| 12 people, at 3 levels | How many | Looks after | Responsibility |
 |---|---|---|---|
 | Managers and executives | | People | Manage the team, not accounts. They need the high-level read. |
@@ -183,6 +183,28 @@ export const COPY_FIXES: [string, string][] = [
 | Review the numbers | Time to go-live, adoption, change requests and satisfaction. |
 | Follow the day | Interviews and shadowing, stage by stage: the tools used and the emotion felt. |
 | Find the patterns | Pains set against opportunities, which gave us five findings. |`,
+    `| 12 people, at 3 levels, in 2 companies | How many | Looks after | Responsibility |
+|---|---|---|---|
+| Where we went | GoComet, Mumbai | Dista, Pune | 2 days in each office |
+| Who ran it | I led the research, with a product intern helping run it | | |
+| Managers and executives | 2 | People | Manage the team, not accounts. They need the high-level read. |
+| Senior CSMs | 4 | People and accounts | Manage their own accounts and the CSMs below them, at the same time. |
+| CSMs | 6 | Accounts | Manage accounts only, many at once and at different stages. |
+
+| Research step | What we did |
+|---|---|
+| Direction | Four things we wanted to learn about each role. |
+| Find each role's real tasks | What each role actually does in a day, beyond the job title. |
+| Review their daily progress | How they track where each account stands, and what slows it down. |
+| Shadow their workflow | Sit with them as they work across SmartSheet, Jira, Slack, Excel and ImpactCraft. |
+| Find the biggest frustrations | Where the day hurts most, which gave us five findings. |
+
+| Level | Their job | Measured by | Their day | Felt most | Link |
+|---|---|---|---|---|---|
+| Managers and executives | Keep revenue on track across every account and every CSM. | Revenue, renewals and churn. | The team's targets and each account's health were tracked apart, so they couldn't see which accounts were putting the team's numbers at risk. | Fatigue | |
+| Senior CSMs | Grow their own accounts while leading the CSMs below them. | Account health, renewals and escalations. | 60–70% of the day on calls, with escalations from every side and account health pieced together from Excel and the product. | Stress | Report to managers, lead the CSMs |
+| CSMs | Get new clients live, then keep them using the product. | Time to go-live, adoption and change requests. | Many clients at once, each at a different stage, tracked across SmartSheet, Jira and Slack. | Overwhelm | Report to a senior CSM |
+| Together | Three levels, three different needs: the read on the whole team, the risks across their accounts, and the next step on each one. One shared screen served none of them well. | | | | |`,
   ],
   // Directions go by name, not number: pills and slide labels (ImpactCraft and Aspora), captions,
   // and the solution text (also for the next SQL)
@@ -194,10 +216,35 @@ export const COPY_FIXES: [string, string][] = [
     'the category and signal segmentation of Direction 3 with the ranked, action-first structure of Direction 2',
     'the categories from “Patterns and signals” with the ranked, action-first structure of “A personal monitor + activity”',
   ],
-  // ImpactCraft User research intro, in four lines (also for the next SQL)
+  // ImpactCraft User research intro: why we started the research, the two clients and the time on
+  // site, in about the same length (for the next SQL)
   [
-    "This redesign was led by fieldwork, not assumption. We ran interviews and workflow shadowing with an enterprise customer-success team, mapping their entire day — from the sales handover through requirement gathering, documentation, implementation, testing and go-live, into hypercare and the eventual handover to account managers. At each stage we captured the tools in play and, crucially, the **emotion** the CSM felt.",
-    "Five months after every module went live, with two clients using the product every day, we started our research. We met their teams in their offices to understand their real workday, interviewing and shadowing people at each level to see how each role got things done with the tool, and how each stage **felt**.",
+    'Five months after every module went live, with two clients using the product every day, we started our research. We met their teams in their offices to understand their real workday, interviewing and shadowing people at each level to see how each role got things done with the tool, and how each stage **felt**.',
+    "Five months after go-live, our two clients kept sending change requests and support tickets for small fixes, and **the part of the product we expected them to use most was the one they hadn't adopted.** So we spent two days in each office, GoComet's in Mumbai and Dista's in Pune, interviewing and shadowing people at each level to learn their real workflow, and how each stage felt.",
+  ],
+  // ImpactCraft Old state and Problem headings: just the section name (for the next SQL)
+  ['## Old state — one dump for everyone', '## Old state'],
+  ['## The problem — one screen, a whole hierarchy', '## The problem'],
+  // ImpactCraft Problem: drop the "Who the user is" paragraph (for the next SQL)
+  [
+    '\n\n**Who the user is.** Customer success teams at B2B SaaS companies: CSMs juggling many accounts at different stages, and the managers and executives who oversee them. For all of them, the Priorities page is the first screen of the day.',
+    '',
+  ],
+  // ImpactCraft findings become what users needed from the Priorities page, drawn as cards by
+  // components/PageNeeds.tsx (for the next SQL)
+  [
+    "### What we heard, again and again\n\nFive findings surfaced across every conversation:\n\n* **Overwhelm from breadth.** CSMs manage many clients at different phases and track them across scattered tools — the most-named feeling in the study.\n* **Blind spots surface late.** Missed cases became change requests and timeline slips; problems were caught too far downstream.\n* **Everything is scattered.** Context lived across separate systems, so nothing important was in one place.\n* **Low control, high interpretation.** Clients were often vague or unresponsive, leaving the CSM to carry the load.\n* **Relevance is role-specific.** Leadership wanted risks, updates and the high-level read; the people doing the work wanted the concrete next action.",
+    `### What users needed from the Priorities page
+
+Across both teams and all three levels, the same five needs kept coming up. They became the brief for the redesign.
+
+| Need | What we heard |
+|---|---|
+| Show me where to start | Everyone opened the page to many accounts at different stages, with nothing ranked. Overwhelm was the most-named feeling in the study. |
+| Warn me early | Risks showed up only once they had become change requests, slipped timelines or missed renewals. By then it was too late. |
+| Put it in one place | Account health, renewal dates and follow-ups lived across SmartSheet, Jira, Slack and Excel, so the page wasn't where the day started. |
+| Tell me what to do | Clients were often vague, so every signal had to be read and worked out by hand. People wanted the next step, not more data. |
+| Show me what's mine | Managers wanted the read on the whole team, senior CSMs the risks across their accounts, and CSMs the next step on each one. The page showed them all the same thing. |`,
   ],
   // ImpactCraft findings: the “you figure it out” line reads as vague (also for the next SQL)
   ['unresponsive — “you figure it out” — leaving the CSM', 'unresponsive, leaving the CSM'],
