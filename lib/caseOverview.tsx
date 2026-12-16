@@ -133,7 +133,7 @@ export const BLOCKS_AFTER: Record<string, Block[]> = {
   '7fd884ab-f8a7-4953-ae25-4e5366709c40': [{
     id: 'ic-priority-map',
     type: 'text',
-    markdown: `### How the feed decides what comes first
+    markdown: `### Framework to decide what comes first
 
 Every signal is placed by two things: how soon it matters, and how much is at stake. The ones high on both open the day.
 
@@ -224,6 +224,12 @@ export const COPY_FIXES: [string, string][] = [
   ],
   // ImpactCraft Old state and Problem headings: just the section name (for the next SQL)
   ['## Old state — one dump for everyone', '## Old state'],
+  ['## The proposed solution — a priority feed', '## The proposed solution'],
+  ['## Process — three directions, tested against the findings', '## Process\n\n#### Three directions, tested against the findings'],
+  ['### One calm stream', '### One stream'],
+  ['### How the feed decides what comes first', '### Framework to decide what comes first'],
+  // ImpactCraft: what each direction brought to the final design, joining into the priority feed
+  ['without the mental tax** the research had flagged.', 'without the mental tax** the research had flagged.\n\n| Iteration | What we kept |\n| --- | --- |\n| One stream | Simplicity: one clean feed to read; Less on screen, so a lower cognitive load |\n| A personal monitor + activity | The key numbers up top; Cards that lead with the next action; Ranked by value at stake |\n| Patterns and signals | Signals grouped by type; Scanning by category, not row by row; Filters, so each role sees its own view |\n| Priority feed | One simple feed of action-first cards, grouped by signal type and ranked by value. |'],
   ['## The problem — one screen, a whole hierarchy', '## The problem'],
   // ImpactCraft Problem: drop the "Who the user is" paragraph (for the next SQL)
   [

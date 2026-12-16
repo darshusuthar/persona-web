@@ -6,6 +6,7 @@ import DemoVideo from '@/components/DemoVideo';
 import EmotionJourney, { canPlot } from '@/components/EmotionJourney';
 import KeyDecisions, { isDecisionsTable } from '@/components/KeyDecisions';
 import PriorityMap, { isPriorityTable } from '@/components/PriorityMap';
+import { DirectionBlend, isBlendTable } from './DirectionBlend';
 import { PageNeeds, isNeedsTable } from '@/components/PageNeeds';
 import { ResearchPeople, ResearchRoles, ResearchSteps, isPeopleTable, isRolesTable, isStepsTable } from '@/components/ResearchMap';
 import type {
@@ -41,6 +42,7 @@ function MdTable({ node, children }: { node?: unknown; children?: ReactNode }) {
   if (isDecisionsTable(head)) return <KeyDecisions rows={rows} />;
   if (isStepsTable(head)) return <ResearchSteps rows={rows} />;
   if (isNeedsTable(head)) return <PageNeeds rows={rows} />;
+  if (isBlendTable(head)) return <DirectionBlend rows={rows} />;
   if (isRolesTable(head)) return <ResearchRoles head={head} rows={rows} />;
   return <table>{children}</table>;
 }

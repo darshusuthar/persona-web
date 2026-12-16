@@ -210,7 +210,7 @@ const HEARD_T = (() => {
 type Dir = { n: string; src: string; iw: number; crop: Box; spots: SpotDef[]; keep: boolean; why: string };
 const DIRS: Dir[] = [
   {
-    n: 'One calm stream',
+    n: 'One stream',
     src: SHOT.d1,
     iw: 1300,
     crop: [360, 180, 580, 470],
@@ -629,7 +629,7 @@ export const IMPACTCRAFT: Trailer = {
       id: 'directions',
       label: 'Three directions',
       dur: DIR_END + 0.3,
-      say: 'We explored three directions. One calm stream sorted by date was dropped, because everything looked equally important. A monitor with typed activity gave us the numbers up top and typed cards. Patterns and customer segments gave us filters.',
+      say: 'We explored three directions. One stream sorted by date was dropped, because everything looked equally important. A monitor with typed activity gave us the numbers up top and typed cards. Patterns and customer segments gave us filters.',
       render: ({ tall }) => (
         <>
           <div className="tr-head">
