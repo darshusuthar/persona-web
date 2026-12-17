@@ -1,5 +1,6 @@
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import TeemShortlist from '@/components/teem/TeemShortlist';
 import TeemReveal from '@/components/teem/TeemReveal';
 import TeemPhases from '@/components/teem/TeemPhases';
 import TeemJourney from '@/components/teem/TeemJourney';
@@ -65,12 +66,26 @@ export default function TeemFitPage() {
             </a>
           </div>
 
-          <section className="tf-section tf-reveal-sec">
+          <section className="tf-section tf-reveal-sec" aria-labelledby="tf-origin">
+            <h2 className="tf-reveal-k" id="tf-origin">Where it started</h2>
             <TeemReveal
               paragraphs={[
-                'For over a decade I have designed inside big teams and hosted the leaders who hire designers. From both seats I kept seeing the same quiet waste: everyone re-proving the same thing, over and over.',
-                'Designers repeat their story for every role. Hiring managers re-screen from scratch every time. The same effort, spent again and again, just to reach the same trust from zero.',
-                'So I set out to build one central repository. One place that ends the repeating for designers, and the assessment guesswork for hiring managers.',
+                'It started with design leaders. Everyone I spoke to who was hiring had the same pain: the time and effort it took just to shortlist the right designers, before a single interview began.',
+                'Then I sat with talent acquisition heads at Jupiter, Dunzo, Razorpay, MoveInSync and more. What the hiring manager asked for, and what they could check in a portfolio and a profile, never quite matched.',
+                'That gap meant shortlisting the same role again and again, with a lot of time and energy spent each round. That was the pain worth solving.',
+              ]}
+            />
+          </section>
+        </div>
+
+        {/* why shortlisting took months, told on scroll (full-bleed) */}
+        <TeemShortlist />
+
+        <div className="tf-wrap">
+          <section className="tf-section tf-reveal-after">
+            <TeemReveal
+              paragraphs={[
+                'So I set out to build one source of truth: one place that shows hiring managers what they need to know about a designer, so nobody starts from zero.',
               ]}
             />
           </section>
