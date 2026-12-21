@@ -100,13 +100,43 @@ const EXTRA: T[] = [
         },
 ];
 
-// The order the cards appear in, by company (CMS spelling included): B2B first, then B2C. Anything not
-// listed goes after these, in CMS order.
-const ORDER = ['StratosX', 'ImpactCraft', 'EasyGTM', 'KreditMind', 'Aspora', 'Mumfy', 'SportsHedge'];
+// The order the cards appear in, by company (CMS spelling included). Aspora sits right after StratosX;
+// anything not listed goes after these, in CMS order.
+const ORDER = ['StratosX', 'Aspora', 'ImpactCraft', 'EasyGTM', 'KreditMind', 'Mumfy', 'SportsHedge'];
 const rank = (company?: string | null) => {
   const i = ORDER.indexOf(company === 'ImpacrCraft' ? 'ImpactCraft' : (company ?? ''));
   return i === -1 ? ORDER.length : i;
 };
+
+// A small video chip: a dark round play icon (reads as a clip at a glance) and the length,
+// read from the video's metadata so it never goes stale.
+function PlayChip({ src, onPlay, label }: { src: string; onPlay: () => void; label: string }) {
+  const [len, setLen] = useState<string | null>(null);
+  useEffect(() => {
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    v.onloadedmetadata = () => {
+      const s = Math.round(v.duration);
+      if (Number.isFinite(s) && s > 0) setLen(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+      v.removeAttribute('src');
+    };
+    v.src = src;
+    return () => {
+      v.onloadedmetadata = null;
+      v.removeAttribute('src');
+    };
+  }, [src]);
+  return (
+    <button className="tq-play" onClick={onPlay} aria-label={label}>
+      <span className="tq-play-ic" aria-hidden="true">
+        <svg viewBox="0 0 16 16">
+          <path d="M5.5 3.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1l-7-4.4a.6.6 0 0 0-.9.5z" fill="currentColor" />
+        </svg>
+      </span>
+      {len ? <span className="tq-play-len">{len}</span> : null}
+    </button>
+  );
+}
 
 export default function TestimonialQuotes({ items: cms }: { items: T[] }) {
   const items = [...(cms ?? []), ...EXTRA]
@@ -139,16 +169,11 @@ export default function TestimonialQuotes({ items: cms }: { items: T[] }) {
           <div className="tq-top">
             {KIND[t.company ?? ''] ? <span className="tq-kind">{KIND[t.company ?? '']}</span> : <span />}
             {t.video_url ? (
-              <button
-                className="tq-play"
-                onClick={() => setVideo(t.video_url)}
-                aria-label={`Play video from ${PEOPLE[t.person_name ?? '']?.name ?? t.person_name}`}
-              >
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M5 3.4v9.2a.6.6 0 0 0 .9.5l7.4-4.6a.6.6 0 0 0 0-1L5.9 2.9a.6.6 0 0 0-.9.5z" fill="currentColor" />
-                </svg>
-                Play
-              </button>
+              <PlayChip
+                src={t.video_url}
+                onPlay={() => setVideo(t.video_url)}
+                label={`Play video from ${PEOPLE[t.person_name ?? '']?.name ?? t.person_name}`}
+              />
             ) : null}
           </div>
           {/* quote from the CMS, else the line taken from the video; no placeholder on the live site */}

@@ -37,6 +37,7 @@ export type GalleryBlock = {
   // tray = wide grey tray, plain = inside the text column, banner = hero banner
   layout: 'tray' | 'plain' | 'banner';
   columns: number; // 1–5
+  key?: number[]; // the screens (from 0) shown before "See all states"; added in code (GROUP_KEYS)
   items: GalleryItem[];
 };
 export type StatsBlock = { id: string; type: 'stats'; items: StatItem[]; source: string };
@@ -57,17 +58,22 @@ export type DecisionBlock = {
   items: GalleryItem[];
 };
 
-// A user-research callout: what users told us, and what it changed.
+// A user-research callout: what users told us. What it changed goes in the text around it.
 export type InsightBlock = {
   id: string;
   type: 'insight';
   label: string; // e.g. "Wave 1 · Reward picker"
   heard: string; // markdown (inline)
-  quote: string; // optional, users' own words
-  changed: string; // markdown (inline)
+  quote: string; // users' own words; kept for the record, not shown
+  changed: string; // markdown (inline); kept for the record, not shown
 };
 
+// Several text + gallery pairs shown as tabs that move on by themselves. Made in code (BLOCK_TABS in
+// lib/caseOverview.tsx) from ordinary blocks, so the CMS doesn't offer it.
+export type TabsBlock = { id: string; type: 'tabs'; label: string; tabs: { label: string; blocks: Block[] }[] };
+
 export type Block =
+  | TabsBlock
   | TextBlock
   | ImageBlock
   | VideoBlock

@@ -18,13 +18,11 @@ const SHOT = {
   d2: S('dB_3'),
   d3: S('dC_4'),
   d4: S('dD_1'),
-  d5: S('dE_2'),
   d6: S('dF_2'),
   buy: S('f_sip_weekly'),
   often: S('f_howoften_weekly'),
   tracker: S('states__tracker-gift-next'),
   home: S('vault__gold-home-no-sip-yet'),
-  paying: S('fp_setting_up'),
   saving: S('afterpay__7-2a-weekly-saving-is-on-lands'),
   building: S('states__tracker-building'),
   exitOld: S('s_e7_exit'),
@@ -138,7 +136,7 @@ function appGeo(tall: boolean) {
     : { w: 250, pos: APPS.map((_, i) => ({ left: 80 + i * 290, top: 270 })), cap: { x: 90, y: 600, w: 1100 } };
 }
 
-/* ---------- 7 · six directions ---------- */
+/* ---------- 7 · five directions ---------- */
 
 type Tone = 'drop' | 'part' | 'keep';
 const VERDICT: Record<Tone, string> = { drop: '✕ Dropped', part: '◐ Partly kept', keep: '✓ Became the spine' };
@@ -147,7 +145,6 @@ const DIRS: { n: string; src: string; tone: Tone; why: string }[] = [
   { n: 'Educate, reward, then commit', src: SHOT.d2, tone: 'part', why: 'Picking 1%, 3%, 6% or 12% back confused people. Rewards stopped being a choice.' },
   { n: 'Celebrate the plan', src: SHOT.d3, tone: 'drop', why: 'It thanked people before anything was charged. We rewrote it to say only what was true.' },
   { n: 'One question per screen', src: SHOT.d4, tone: 'part', why: 'The schedule sheet and the weekly tracker stayed. Three stacked controls were too much.' },
-  { n: 'Processing everything', src: SHOT.d5, tone: 'part', why: 'A processing state on every buy over-promised. We kept it for the first payment only.' },
   { n: 'A buy page like a transfer', src: SHOT.d6, tone: 'keep', why: 'Modelled on the money transfer users already make. One page for one-time and SIP.' },
 ];
 const DIR_T = (() => {
@@ -228,29 +225,27 @@ const CALL_T = (() => {
 })();
 const CALL_END = CALL_T[CALL_T.length - 1].end;
 
-/* ---------- 9 · five moments ---------- */
+/* ---------- 9 · four moments ---------- */
 
 const MOMENTS = [
   { n: 'Discover', src: SHOT.home, text: 'A Gold home that changes with you: no SIP yet, active or lapsed.' },
   { n: 'Set up', src: SHOT.buy, text: 'One page, one decision at a time, ending in “Start Đ100 a week”.' },
-  { n: 'Pay', src: SHOT.paying, text: 'If the first payment is slow, it says exactly what it knows.' },
   { n: 'Celebrate', src: SHOT.saving, text: '“Your weekly saving is on”, with one clear next step.' },
   { n: 'Live with it', src: SHOT.building, text: 'A tracker worth opening in week nine.' },
 ];
 const MOMENTS_END = 'Each moment had its own job, and its own idea of honest.';
 const MOM_T = (() => {
-  const tl = timeline(0.4 + rt('Five moments, each with one job.') - 0.4);
+  const tl = timeline(0.4 + rt('Four moments, each with one job.') - 0.4);
   const at = MOMENTS.map((m) => tl.read(m.text, 0.4));
   const all = tl.read(MOMENTS_END, 1);
   return { at, all, end: tl.t };
 })();
 
 function momGeo(tall: boolean) {
-  if (!tall) return { w: 150, pos: MOMENTS.map((_, i) => ({ left: 125 + i * 220, top: 180 })), cap: { x: 90, y: 630, w: 1100 } };
+  if (!tall) return { w: 150, pos: MOMENTS.map((_, i) => ({ left: 235 + i * 220, top: 180 })), cap: { x: 90, y: 630, w: 1100 } };
   const row = [
-    { left: 60, top: 320 },
-    { left: 290, top: 320 },
-    { left: 520, top: 320 },
+    { left: 175, top: 320 },
+    { left: 405, top: 320 },
     { left: 175, top: 700 },
     { left: 405, top: 700 },
   ];
@@ -507,16 +502,16 @@ export const ASPORA_GOLD: Trailer = {
     },
     {
       id: 'directions',
-      label: 'Six directions',
+      label: 'Five directions',
       dur: DIR_END + 0.3,
-      say: `We explored six directions, tested with users as we went. ${DIRS.map((d) => `${d.n}: ${VERDICT[d.tone].slice(2)}. ${d.why}`).join(' ')}`,
+      say: `We explored five directions, tested with users as we went. ${DIRS.map((d) => `${d.n}: ${VERDICT[d.tone].slice(2)}. ${d.why}`).join(' ')}`,
       render: ({ tall }) => {
         const g = panelGeo(tall);
         return (
           <>
             <div className="tr-head">
               <A d={0.1} k="fade" className="tr-eyebrow">
-                Chapter 3 · Six directions, tested as we went
+                Chapter 3 · Five directions, tested as we went
               </A>
             </div>
             {DIRS.map((dir, i) => {
@@ -590,9 +585,9 @@ export const ASPORA_GOLD: Trailer = {
     },
     {
       id: 'moments',
-      label: 'Five moments',
+      label: 'Four moments',
       dur: MOM_T.end + 0.3,
-      say: `The solution: five moments, each with one job. ${MOMENTS.map((m) => `${m.n}: ${m.text}`).join(' ')} ${MOMENTS_END}`,
+      say: `The solution: four moments, each with one job. ${MOMENTS.map((m) => `${m.n}: ${m.text}`).join(' ')} ${MOMENTS_END}`,
       render: ({ tall }) => {
         const g = momGeo(tall);
         const kf = focusKf(`trMom${tall ? 'T' : 'W'}`, MOM_T.at, MOM_T.all);
@@ -604,7 +599,7 @@ export const ASPORA_GOLD: Trailer = {
                 Chapter 5 · The solution
               </A>
               <A d={0.4} as="h2" className="tr-h tr-hs">
-                Five moments, each with <span className="tr-grad">one job.</span>
+                Four moments, each with <span className="tr-grad">one job.</span>
               </A>
             </div>
             {MOMENTS.map((m, i) => (

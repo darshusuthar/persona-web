@@ -146,7 +146,7 @@ export default function FounderSection() {
           </p>
           <div className="fd-cta">
             <a className="fd-btn pri" href="/teem-fit">
-              The origin story <span className="ar">→</span>
+              Read the 0 to 1 case study <span className="ar">→</span>
             </a>
             <a className="fd-btn ghost" href="https://www.teem.fit" target="_blank" rel="noopener">
               Visit teem.fit ↗

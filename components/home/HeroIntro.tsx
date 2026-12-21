@@ -12,7 +12,7 @@ const FACTS = [
   {
     k: 'Design lead',
     n: 'Hands-on + manager',
-    d: 'Design for AI-powered B2B tools and consumer fintech at Sensibull, ImpactCraft, Meesho and Aspora. Hired, mentored and reviewed designers along the way.',
+    d: 'Design for AI-powered tools and fintech products at Sensibull, ImpactCraft, Meesho and Aspora. Hired, mentored and reviewed designers along the way.',
   },
   {
     k: 'Founder · teem.fit',

@@ -7,6 +7,11 @@ import EmotionJourney, { canPlot } from '@/components/EmotionJourney';
 import KeyDecisions, { isDecisionsTable } from '@/components/KeyDecisions';
 import PriorityMap, { isPriorityTable } from '@/components/PriorityMap';
 import { DirectionBlend, isBlendTable } from './DirectionBlend';
+import { AutoTabs } from '@/components/AutoTabs';
+import { ScreenGroup } from '@/components/ScreenGroup';
+import { AsporaMap, isAsporaTable } from '@/components/AsporaMap';
+import { Goals, IntentBars, ProblemBoard, isGoalsTable, isIntentTable, isProblemTable } from '@/components/GoldSignals';
+import { ResearchCohort, ResearchLearnt, isCohortTable, isLearntTable } from '@/components/ResearchCohort';
 import { PageNeeds, isNeedsTable } from '@/components/PageNeeds';
 import { ResearchPeople, ResearchRoles, ResearchSteps, isPeopleTable, isRolesTable, isStepsTable } from '@/components/ResearchMap';
 import type {
@@ -42,6 +47,12 @@ function MdTable({ node, children }: { node?: unknown; children?: ReactNode }) {
   if (isDecisionsTable(head)) return <KeyDecisions rows={rows} />;
   if (isStepsTable(head)) return <ResearchSteps rows={rows} />;
   if (isNeedsTable(head)) return <PageNeeds rows={rows} />;
+  if (isAsporaTable(head)) return <AsporaMap rows={rows} />;
+  if (isProblemTable(head)) return <ProblemBoard rows={rows} />;
+  if (isGoalsTable(head)) return <Goals rows={rows} />;
+  if (isCohortTable(head)) return <ResearchCohort rows={rows} />;
+  if (isLearntTable(head)) return <ResearchLearnt head={head} rows={rows} />;
+  if (isIntentTable(head)) return <IntentBars rows={rows} />;
   if (isBlendTable(head)) return <DirectionBlend rows={rows} />;
   if (isRolesTable(head)) return <ResearchRoles head={head} rows={rows} />;
   return <table>{children}</table>;
@@ -72,24 +83,32 @@ const plain = (s: string) => (s || '').replace(/[*_`~]/g, '').trim();
 const cols = (n: number) => `g${Math.min(5, Math.max(1, Number(n) || 1))}`;
 
 // Very long screens are trimmed to a phone's height. These ones share the same top half, so their
-// preview starts lower, at the card that differs (distance from the top, in % of the width).
+// preview starts lower, at the card that differs (distance from the top, in % of the width). They load
+// straight away: shifted up inside an empty frame, a lazy image is never seen, so it would never load.
 const PREVIEW_FROM: [RegExp, number][] = [[/\/aspora\/nh_\d/, 190]];
 
-function Phone({ item }: { item: GalleryItem }) {
+function Phone({ item, extra }: { item: GalleryItem; extra?: boolean }) {
   if (!item?.url) return null;
   const from = PREVIEW_FROM.find(([re]) => re.test(item.url))?.[1];
   return (
-    <figure className="csb-phone">
+    <figure className={`csb-phone${extra ? ' csb-extra' : ''}`}>
       <span className={`csb-frame${from ? ' mid' : ''}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={item.url} alt={plain(item.caption)} loading="lazy" style={from ? { marginTop: `-${from}cqw` } : undefined} />
+        <img src={item.url} alt={plain(item.caption)} loading={from ? 'eager' : 'lazy'} style={from ? { marginTop: `-${from}cqw` } : undefined} />
       </span>
       {item.caption ? <figcaption>{inline(item.caption)}</figcaption> : null}
     </figure>
   );
 }
 
-function Gallery({ items, columns, className = '' }: { items: GalleryItem[]; columns: number; className?: string }) {
+function Gallery({ items, columns, className = '', keys }: { items: GalleryItem[]; columns: number; className?: string; keys?: number[] }) {
+  if (keys && (items || []).length > keys.length) {
+    return (
+      <ScreenGroup total={items.length} columns={cols(columns)} className={className}>
+        {items.map((it, i) => <Phone item={it} extra={!keys.includes(i)} key={i} />)}
+      </ScreenGroup>
+    );
+  }
   return (
     <div className={`csb-gallery ${cols(columns)} ${className}`.trim()}>
       {(items || []).map((it, i) => (
@@ -131,31 +150,38 @@ function Decision({ b, first }: { b: DecisionBlock; first: boolean }) {
   const hasDuo = !!(b.aBody || b.bBody);
   const items = (b.items || []).filter((x) => x?.url);
   const n = Number(b.columns) || 1;
+  // the two sides, stacked beside the screen we shipped (above it on phones)
+  const duo = hasDuo ? (
+    <div className="csb-duo">
+      <div>
+        {b.aLabel ? <b>{b.aLabel}</b> : null}
+        {inline(b.aBody)}
+      </div>
+      <div>
+        {b.bLabel ? <b>{b.bLabel}</b> : null}
+        {inline(b.bBody)}
+      </div>
+    </div>
+  ) : null;
   return (
     <div className={`csb-decision${first ? ' first' : ''}`}>
       {b.kicker ? <span className="csb-kicker">{b.kicker}</span> : null}
       {b.title ? <h3>{b.title}</h3> : null}
-      {hasDuo ? (
-        <div className="csb-duo">
-          <div>
-            {b.aLabel ? <b>{b.aLabel}</b> : null}
-            {inline(b.aBody)}
-          </div>
-          <div>
-            {b.bLabel ? <b>{b.bLabel}</b> : null}
-            {inline(b.bBody)}
-          </div>
-        </div>
-      ) : null}
-      {b.call ? <div className="csb-call">{inline(b.call)}</div> : null}
       {b.markdown ? <div className="csb-md">{md(b.markdown)}</div> : null}
-      {items.length > 0 ? (
-        n <= 1 ? (
+      {hasDuo && items.length === 1 ? (
+        <div className="csb-side">
+          {duo}
           <Gallery items={items} columns={1} />
-        ) : (
-          <Gallery items={items} columns={n} className="csb-tray csb-breakout" />
-        )
-      ) : null}
+        </div>
+      ) : (
+        <>
+          {duo}
+          {items.length > 0 ? (
+            <Gallery items={items} columns={n} className={n > 1 ? 'csb-tray csb-breakout' : ''} />
+          ) : null}
+        </>
+      )}
+      {b.call ? <div className="csb-call">{inline(b.call)}</div> : null}
     </div>
   );
 }
@@ -171,13 +197,6 @@ function Insight({ b }: { b: InsightBlock }) {
         {b.label ? <em>{b.label}</em> : null}
       </div>
       {b.heard ? <p className="csb-insight-heard">{inline(b.heard)}</p> : null}
-      {b.quote ? <blockquote className="csb-insight-quote">{b.quote}</blockquote> : null}
-      {b.changed ? (
-        <p className="csb-insight-changed">
-          <b>What it changed</b>
-          {inline(b.changed)}
-        </p>
-      ) : null}
     </aside>
   );
 }
@@ -214,6 +233,7 @@ function toEmbedSrc(raw: string): string | null {
 // Blocks that sit between sections rather than inside the text column.
 function isBreakout(b: Block) {
   return (
+    b.type === 'tabs' ||
     (b.type === 'gallery' && b.layout !== 'plain') ||
     (b.type === 'image' && (b.style === 'board' || b.style === 'xboard')) ||
     b.type === 'quote'
@@ -283,11 +303,26 @@ function renderInSection(b: Block, prev: Block | undefined, key: string | number
 }
 
 function renderBreakout(b: Block, key: string | number, style?: CSSProperties): ReactNode {
+  if (b.type === 'tabs') {
+    const tabs = b.tabs.map((t) => ({
+      label: t.label,
+      panel: t.blocks.map((x) =>
+        x.type === 'gallery' ? (
+          <Gallery items={x.items} columns={x.columns} className="csb-tray" keys={x.key} key={x.id} />
+        ) : x.type === 'text' ? <Text b={x} key={x.id} /> : null
+      ),
+    }));
+    return (
+      <div className="csb-xwide csb-reveal" key={key} style={style}>
+        <AutoTabs tabs={tabs} label={b.label} />
+      </div>
+    );
+  }
   if (b.type === 'gallery') {
     if (b.layout === 'banner') return <Banner block={b} key={key} />;
     return (
       <div className="csb-xwide csb-reveal" key={key} style={style}>
-        <Gallery items={b.items} columns={b.columns} className="csb-tray" />
+        <Gallery items={b.items} columns={b.columns} className="csb-tray" keys={b.key} />
       </div>
     );
   }

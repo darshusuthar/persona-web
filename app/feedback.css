@@ -470,9 +470,13 @@ mark.ph{background:#fff1a8;color:#5a4a00;border-radius:5px;padding:0 .28em;font-
 @media(max-width:860px){.px-track{--tw:72vw;margin-top:44px}.px-track>.px-photo{flex-basis:var(--cw);align-self:center}#produx .px-points{margin-top:56px}.px-track>.tq-card{padding:30px 22px 22px}.px-track>.tq-card blockquote{font-size:17px}}
 /* testimonial top row: B2B/B2C tag on the left, a small white "Play" pill button on the right */
 .tq-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
-.tq-play{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 10px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(20,20,40,.08);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:color .2s,box-shadow .2s,transform .2s}
-.tq-play svg{width:11px;height:11px}
-.tq-play:hover{color:var(--k,var(--ink));box-shadow:0 2px 8px rgba(20,20,40,.12);transform:translateY(-1px)}
+.tq-play{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px 0 4px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(20,20,40,.06);font:inherit;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;transition:box-shadow .2s}
+.tq-play-ic{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .2s,background .2s}
+.tq-play-ic svg{width:10px;height:10px;margin-left:1px}
+.tq-play-len{color:#6e6e73;font-variant-numeric:tabular-nums}
+.tq-play:hover{box-shadow:0 2px 10px rgba(20,20,40,.1)}
+.tq-play:hover .tq-play-ic{transform:scale(1.1);background:var(--k,var(--ink))}
+.tq-play:not(:has(.tq-play-len)){padding-right:4px}
 .tq-play:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* hero: a quiet "Resume" download link in the top-right corner, level with the nav pill,

@@ -295,13 +295,13 @@
    ============================================================ */
 .tf-reveal-sec{margin-top:96px}
 .tf-reveal{max-width:920px;margin:0 auto}
-.tf-reveal-after{margin-top:72px}
+.tf-reveal-after{margin-top:40px}
 .tf-reveal-k{max-width:920px;margin:0 auto 22px;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#86868b}
-.tf-reveal-p{font-size:clamp(26px,3.6vw,42px);line-height:1.32;letter-spacing:-.02em;font-weight:600;margin:0}
-.tf-reveal-p + .tf-reveal-p{margin-top:28px}
+.tf-reveal-p{font-size:clamp(17px,2.34vw,27px);line-height:1.42;letter-spacing:-.02em;font-weight:600;margin:0}
+.tf-reveal-p + .tf-reveal-p{margin-top:18px}
 @media(max-width:860px){
   .tf-reveal-sec{margin-top:64px}
-  .tf-reveal-p{font-size:clamp(22px,5.4vw,30px);line-height:1.34}
+  .tf-reveal-p{font-size:clamp(16px,4.2vw,19.5px);line-height:1.45}
 }
 
 /* ============================================================
@@ -443,7 +443,9 @@
 /* the two cards share their rows, so scope sits level with scope */
 .tp-phases{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
 .tp-phase{--c:#4a3ac6;--tint:#efedff;--line2:#d5cffb;position:relative;overflow:hidden;display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;padding:0 32px 32px;border:1.5px solid var(--tf-accent);border-radius:26px;background:#fff}
-.tp-phase.next{--c:#a8481f;--tint:#ffefe6;--line2:#f3cdb8;border:1.5px dashed #dfae95}
+.tp-phase.next{--c:#a8481f;--tint:#ffefe6;--line2:#f3cdb8;border:1.5px solid transparent;
+  /* a CSS dashed border can't set its gaps, so the outline is an SVG drawn in the border area, with wider spacing */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='26' fill='none' stroke='%23dfae95' stroke-width='3' stroke-dasharray='6 10'/%3E%3C/svg%3E") border-box,#fff padding-box}
 /* the small scene on top: same rings and people as the story below */
 .tp-scene{position:relative;height:250px;margin:0 -32px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#fff 0,var(--tint) 78%)}
 .tp-scene::after{content:"";position:absolute;inset:auto 0 0;height:54px;background:linear-gradient(transparent,#fff)}
@@ -601,23 +603,25 @@
 .on .tg-card{opacity:1}
 .on .tg-card.ta{transition-delay:calc(var(--k) * 90ms + 1100ms)}
 
-.tg-orb{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transition:opacity .5s ease .9s}
+.tg-orb{opacity:0;transition:opacity .5s ease .9s}
 .tg-orb>span{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:linear-gradient(140deg,#8b7bf5,#5648D9);color:#fff;box-shadow:0 0 0 12px rgba(86,72,217,.1),0 0 0 26px rgba(86,72,217,.05),0 16px 34px rgba(86,72,217,.3)}
 .tg-orb svg{width:42px;height:42px;stroke-width:1.5}
-.tg-orb b{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+/* the label hangs below, so the circle itself sits where the lines meet */
+.tg-orb b{position:absolute;top:calc(100% + 34px);left:50%;translate:-50% 0;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
 .on .tg-orb{opacity:1}
 
-.tg-search{width:340px;padding:12px;border-radius:18px;background:#fff;border:1px solid #ebe8f7;box-shadow:0 18px 40px rgba(40,30,90,.12);opacity:0;transition:opacity .5s ease 1.2s,translate .5s ease 1.2s}
+.tg-search{width:280px;padding:12px 12px 14px;border-radius:18px;background:#fff;border:1px solid #ebe8f7;box-shadow:0 18px 40px rgba(40,30,90,.12);opacity:0;transition:opacity .5s ease 1.2s}
 .on .tg-search{opacity:1}
-.tg-query{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:11px;background:#f5f4fa;color:#55555c;font-size:14px}
+.tg-query{display:flex;align-items:center;gap:9px;height:42px;padding:0 6px 0 12px;border-radius:11px;background:#f5f4fa;color:#55555c;font-size:14px}
 .tg-query svg{flex:none;width:16px;height:16px}
-.tg-query span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.tg-none{display:flex;gap:11px;align-items:flex-start;padding:14px 6px 4px}
-.tg-none i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fbe8e4;color:#c2412d;transform:scale(0);transition:transform .4s cubic-bezier(.2,.9,.3,1.5) 1.7s}
-.on .tg-none i{transform:none}
-.tg-none i svg{width:14px;height:14px;stroke-width:2.4}
-.tg-none p{margin:0;font-size:13.5px;line-height:1.45;color:#6a6a72}
-.tg-none b{display:block;font-size:15px;font-weight:600;color:#c2412d;margin-bottom:2px}
+/* the brief types itself in, then the search comes back empty */
+.tg-typed{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;clip-path:inset(0 100% 0 0)}
+.on .tg-typed{clip-path:inset(0 0 0 0);transition:clip-path .7s steps(16) 1.5s}
+.tg-zero{flex:none;font-style:normal;font-size:12.5px;font-weight:600;color:#c2412d;background:#fbe8e4;border-radius:8px;padding:5px 9px;opacity:0;transform:scale(.8);transition:opacity .3s ease 2.3s,transform .4s cubic-bezier(.2,.9,.3,1.5) 2.3s}
+.on .tg-zero{opacity:1;transform:none}
+.tg-time{margin:12px 0 0;padding:0 6px;font-size:14px;color:#6a6a72;opacity:0;transition:opacity .4s ease 2.7s}
+.tg-time b{color:var(--ink);font-weight:600}
+.on .tg-time{opacity:1}
 
 .tall .tg-card{width:176px;padding:7px 10px 7px 7px;gap:8px;font-size:12.5px;border-radius:12px}
 .tall .tg-ic{width:26px;height:26px;border-radius:8px}
@@ -625,9 +629,8 @@
 .tall .tg-face{width:56px;height:56px;margin-bottom:6px}
 .tall .tg-orb>span{width:84px;height:84px}
 .tall .tg-orb svg{width:34px;height:34px}
-.tall .tg-search{width:330px}
+.tall .tg-search{width:280px}
+.tall .tg-orb b{top:calc(100% + 26px)}
 
-.tg-foot{margin:28px auto 0;max-width:640px;text-align:center;font-size:18px;line-height:1.5;color:#55555c}
-.tg-foot b{color:var(--ink);font-weight:600}
-@media(max-width:860px){.tg{margin-top:72px;padding:0 16px}.tg-box{margin-top:28px}.tg-foot{font-size:16px}}
+@media(max-width:860px){.tg{margin-top:72px;padding:0 16px}.tg-box{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.tg *{transition:none!important}}

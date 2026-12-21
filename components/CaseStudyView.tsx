@@ -7,7 +7,7 @@ import CaseStudyEnhancer from '@/components/CaseStudyEnhancer';
 import CaseTestimonial from '@/components/CaseTestimonial';
 import CaseTrailer from '@/components/trailer/CaseTrailer';
 import type { Block, GalleryBlock } from '@/lib/blocks';
-import { OVERVIEW, COPY_FIXES, BLOCK_SWAPS, BLOCKS_AFTER, BLOCKS_HIDDEN } from '@/lib/caseOverview';
+import { OVERVIEW, COPY_FIXES, BLOCK_SWAPS, BLOCKS_AFTER, BLOCKS_HIDDEN, BLOCK_TABS, DECISION_SUBTEXT, GROUP_KEYS } from '@/lib/caseOverview';
 import { BRANDS } from '@/lib/brands';
 import '@/app/work/case-study.css';
 import '@/app/feedback.css';
@@ -24,9 +24,25 @@ function fix<T>(v: T): T {
 export default function CaseStudyView({ c: raw }: { c: Record<string, any> }) {
   const c = fix(raw);
   const o = OVERVIEW[c.slug as string];
-  const allBlocks: Block[] = (Array.isArray(c.blocks) ? (c.blocks as Block[]) : []).flatMap((b) => {
+  const cms = (Array.isArray(c.blocks) ? (c.blocks as Block[]) : []).map((b): Block => {
+    const id = b?.id ?? '';
+    if (b?.type === 'decision' && DECISION_SUBTEXT[id]) return { ...b, call: '', markdown: DECISION_SUBTEXT[id] };
+    if (b?.type === 'gallery' && GROUP_KEYS[id]) return { ...b, key: GROUP_KEYS[id] };
+    return b;
+  });
+  const allBlocks: Block[] = cms.flatMap((b) => {
     const id = b?.id ?? '', after = BLOCKS_AFTER[id];
     if (BLOCKS_HIDDEN.has(id)) return [];
+    const set = BLOCK_TABS.find((t) => t.tabs.some((x) => x.ids.includes(id)));
+    if (set) {
+      if (set.tabs[0].ids[0] !== id) return [];
+      const tabs = set.tabs.map((t) => ({
+        label: t.label,
+        // the tabs say it already, so the "Descoped" pills go
+        blocks: cms.filter((x) => t.ids.includes(x?.id)).map((x) => (x.type === 'text' ? { ...x, tag: '' } : x)),
+      }));
+      return [{ id: set.id, type: 'tabs' as const, label: set.label, tabs }];
+    }
     return [BLOCK_SWAPS[id] ?? b, ...(after ?? [])];
   });
   // A "banner" gallery is shown in the header, in place of the cover image.

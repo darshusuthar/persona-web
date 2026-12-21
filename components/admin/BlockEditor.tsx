@@ -62,6 +62,8 @@ function makeBlock(type: BlockType): Block {
       };
     case 'insight':
       return { id, type, label: '', heard: '', quote: '', changed: '' };
+    case 'tabs':
+      return { id, type, label: '', tabs: [] };
   }
 }
 
@@ -72,6 +74,7 @@ const TYPE_LABEL: Record<BlockType, string> = {
   embed: 'Embed / widget',
   gallery: 'Screens',
   stats: 'Stats',
+  tabs: 'Tabs (made in code)',
   quote: 'Quote',
   cards: 'Cards',
   decision: 'Decision',
@@ -480,13 +483,13 @@ export default function BlockEditor({ value, onChange, types = BASIC_BLOCKS }: P
                 />
                 <input
                   type="text"
-                  placeholder="Optional: a line in users' own words"
+                  placeholder="Optional: a line in users' own words (not shown on the site)"
                   value={b.quote}
                   onChange={(e) => update(b.id, { quote: e.target.value })}
                 />
                 <textarea
                   rows={2}
-                  placeholder="What it changed in the design"
+                  placeholder="What it changed in the design (not shown on the site)"
                   value={b.changed}
                   onChange={(e) => update(b.id, { changed: e.target.value })}
                 />

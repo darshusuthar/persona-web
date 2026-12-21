@@ -4,7 +4,7 @@ import { Face, I, Ic } from './art';
 
 // The origin story's picture: the hiring manager's requirement flows into a handover, and that is
 // where it breaks, because there is no database talent acquisition can search by those criteria.
-// So they search by what they can, and it takes months. Drawn on a fixed stage (wide 1200x600,
+// So they search by what they can, and it takes months. Drawn on a fixed stage (wide 1200x660,
 // tall for phones 390x900) scaled to fit; the lines draw in once it comes into view.
 
 const P = {
@@ -16,7 +16,6 @@ const P = {
   company: 'M4 20V6h9v14M13 10h7v10M7 9.500h3M7 13h3M7 16.500h3M16 13.500h1.500M16 16.500h1.500',
   title: I.user,
   folio: 'M4 5h16v14H4zM4 15l5-4.500 4 3.500 3-2.500 4 3.500M15.500 9a1 1 0 1 0 .1 0',
-  x: 'M7 7l10 10M17 7L7 17',
 };
 const ASKED: [string, string][] = [
   ['Systems thinking', P.grid],
@@ -33,17 +32,17 @@ const CHECKED: [string, string][] = [
 
 type XY = [number, number];
 const WIDE = {
-  w: 1200, h: 700,
+  w: 1200, h: 670,
   hm: [86, 300] as XY, ta: [1114, 300] as XY,
   asked: [[300, 150], [300, 250], [300, 350], [300, 450]] as XY[],
   checked: [[900, 150], [900, 250], [900, 350], [900, 450]] as XY[],
-  orb: [600, 300] as XY, search: [600, 572] as XY,
-  drop: 'M600 400V500',
+  orb: [600, 300] as XY, search: [600, 556] as XY,
+  drop: 'M600 396V500',
   inLine: ([x, y]: XY) => `M${x + 112} ${y}C${x + 190} ${y} 470 300 548 300`,
   outLine: ([x, y]: XY) => `M652 300C730 300 ${x - 190} ${y} ${x - 112} ${y}`,
 };
 const TALL = {
-  w: 390, h: 900,
+  w: 390, h: 930,
   hm: [195, 44] as XY, ta: [195, 852] as XY,
   asked: [[102, 150], [289, 150], [102, 200], [289, 200]] as XY[],
   checked: [[102, 700], [289, 700], [102, 750], [289, 750]] as XY[],
@@ -122,15 +121,14 @@ export default function TeemShortlist() {
             <span><Ic d={I.again} /></span>
             <b>Requirement handover</b>
           </div>
+          {/* the gap: the brief typed into a search that has nothing to search, and the months it cost */}
           <div className="tg-search" style={at(S.search)}>
             <div className="tg-query">
               <Ic d={P.research} />
-              <span>Systems thinking, shipped 0 to 1, B2B…</span>
+              <span className="tg-typed">Systems thinking</span>
+              <em className="tg-zero">0 results</em>
             </div>
-            <div className="tg-none">
-              <i><Ic d={P.x} /></i>
-              <p><b>No database to search by these criteria</b>So the brief gets swapped for what can be searched.</p>
-            </div>
+            <p className="tg-time">Time spent: <b>2–3 months</b></p>
           </div>
 
           {/* what talent acquisition could search */}
@@ -147,9 +145,6 @@ export default function TeemShortlist() {
         </div>
       </div>
 
-      <p className="tg-foot">
-        So the search ran round after round: <b>2–3 months</b> to shortlist the right designer.
-      </p>
     </section>
   );
 }
