@@ -91,7 +91,7 @@ export const OVERVIEW: Record<string, Overview> = {
 };
 
 // Order of the cards on the home page.
-export const CARD_ORDER = ['impactcraft', 'gold-sip', 'checkout', 'builder'];
+export const CARD_ORDER = ['gold-sip', 'impactcraft', 'checkout', 'builder'];
 
 // Whole blocks swapped out, keyed by the CMS block's id (also for the next SQL).
 export const BLOCK_SWAPS: Record<string, Block> = {

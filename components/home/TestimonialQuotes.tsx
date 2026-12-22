@@ -100,9 +100,9 @@ const EXTRA: T[] = [
         },
 ];
 
-// The order the cards appear in, by company (CMS spelling included). Aspora sits right after StratosX;
+// The order the cards appear in, by company (CMS spelling included);
 // anything not listed goes after these, in CMS order.
-const ORDER = ['StratosX', 'Aspora', 'ImpactCraft', 'EasyGTM', 'KreditMind', 'Mumfy', 'SportsHedge'];
+const ORDER = ['Aspora', 'Mumfy', 'StratosX', 'ImpactCraft', 'EasyGTM', 'KreditMind', 'SportsHedge'];
 const rank = (company?: string | null) => {
   const i = ORDER.indexOf(company === 'ImpacrCraft' ? 'ImpactCraft' : (company ?? ''));
   return i === -1 ? ORDER.length : i;
