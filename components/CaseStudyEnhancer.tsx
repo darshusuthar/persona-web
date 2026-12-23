@@ -138,10 +138,10 @@ export default function CaseStudyEnhancer({ nav }: { nav: NavItem[] }) {
     return () => imgs.forEach((img) => img.removeEventListener('load', mark));
   }, []);
 
-  // Lightbox for phones and boards.
+  // Lightbox for phones, boards and plain images in the column.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const img = (e.target as HTMLElement).closest('.csb-phone img, .csb-board img') as HTMLImageElement | null;
+      const img = (e.target as HTMLElement).closest('.csb-phone img, .csb-board img, .csb-figure img') as HTMLImageElement | null;
       if (!img || img.closest('.csb-banner')) return;
       const fig = img.closest('figure');
       const cap = fig?.querySelector('figcaption')?.textContent || img.alt || '';

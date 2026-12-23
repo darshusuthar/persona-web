@@ -73,8 +73,18 @@ html:has(.csb){scroll-behavior:smooth;scroll-padding-top:90px}
 /* a silent screen recording (components/DemoVideo.tsx) */
 .csb-demo{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 .csb-demo video{display:block;width:100%;height:auto;aspect-ratio:1708/1386}
-.csb-demo button{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(20,20,22,.72);color:#fff;cursor:pointer}
-.csb-demo button svg{width:18px;height:18px}
+.csb-demo video{cursor:pointer}
+.csb-demo-bar{display:flex;align-items:center;gap:14px;padding:10px 20px 10px 12px;border-top:1px solid var(--line)}
+.csb-demo-bar button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--csb-soft);color:var(--ink);cursor:pointer}
+.csb-demo-bar button svg{width:18px;height:18px}
+.csb-demo-bar span{flex:none;font-size:14px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.csb-demo-bar input{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.csb-demo-bar input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--ink) var(--at),#e3e3e8 var(--at))}
+.csb-demo-bar input::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--ink) var(--at),#e3e3e8 var(--at))}
+.csb-demo-bar input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:var(--ink)}
+.csb-demo-bar input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--ink)}
+.csb-demo-bar :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:999px}
+.csb-figure img{cursor:zoom-in}
 .csb-board.pan{background:#f8fafc}
 @media(max-width:860px){.csb-board.pan{overflow-x:auto;-webkit-overflow-scrolling:touch;cursor:auto}.csb-board.pan img{width:1800px;max-width:none;pointer-events:none}}
 .csb figure{margin:0}
